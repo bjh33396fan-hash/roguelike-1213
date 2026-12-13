@@ -1,5 +1,6 @@
-// ROLE: all content tables — 4 keepers, 240 cards, 96 foes, 120 relics,
-// 72 events. Every number in the title and on screen is counted from these
+// ROLE: all content tables — 4 keepers, 240 cards, 12 curse cards, 96 foes,
+// 12 elite mutations, 120 relics, 72 events, 24 potions, 24 trophies,
+// 12 dawn gifts, 11 statuses. Every number in the title and on screen is counted from these
 // tables at runtime, never typed twice. Card effects are tiny token strings
 // the engine reads: d9 = deal 9, d6x3 = deal 6 three times, all7 = 7 to all
 // foes, b11 = gain 11 block, draw2, e1 = gain 1 energy, sting1 = +1 sting
@@ -9,18 +10,22 @@
 
 export const KEEPERS = [
   { id: 0, name: 'Mabel', title: 'the Veilkeeper', hp: 78, sting: 3, energy: 3,
+    role: 'BALANCED VEIL', trait: 'STING 3 · NO WEAK SIDE', icon: '⬢',
     hue: '#f2b705', suit: '#fff6dd', accent: '#b3541e',
     passive: 'Balanced keeper. Sting 3: every leftover card deals 3.',
     deck: ['Veil Jab','Veil Jab','Veil Jab','Veil Jab','Wax Guard','Wax Guard','Wax Guard','Wax Guard','Hold Still','Honey Sip'] },
   { id: 1, name: 'Bram', title: 'the Smokehand', hp: 92, sting: 2, energy: 3,
+    role: 'IRON SMOKE', trait: '+8 BLOCK EVERY BATTLE', icon: '⛨',
     hue: '#8a5a2b', suit: '#f3e2c7', accent: '#5b3a1a',
     passive: 'Smoke and iron. Starts each battle with 8 block. Sting 2.',
     deck: ['Smoker Swing','Smoker Swing','Smoker Swing','Smoker Swing','Iron Veil','Iron Veil','Iron Veil','Iron Veil','Puff of Calm','Thick Gloves'] },
   { id: 2, name: 'Wren', title: 'the Pollenrunner', hp: 74, sting: 2, energy: 3,
+    role: 'FULL HANDS', trait: 'DRAWS 6 EVERY TURN', icon: '✋',
     hue: '#3f9d63', suit: '#e9f7df', accent: '#1e6b3c',
     passive: 'Fast feet, full hands. Draws 6 cards a turn. Sting 2.',
     deck: ['Petal Flick','Petal Flick','Petal Flick','Petal Flick','Leaf Screen','Leaf Screen','Leaf Screen','Leaf Screen','Second Wind','Pollen Trail'] },
   { id: 3, name: 'Saffron', title: 'the Last Queen', hp: 70, sting: 5, energy: 3,
+    role: 'ROYAL STING', trait: 'STING 5 · FRAGILE', icon: '♛',
     hue: '#d64570', suit: '#ffe9f0', accent: '#8e2447',
     passive: 'Royalty stings hardest. Sting 5, but a fragile crown.',
     deck: ['Royal Sting','Royal Sting','Royal Sting','Royal Sting','Silk Mantle','Silk Mantle','Silk Mantle','Silk Mantle','Queen\'s Patience','Nectar Drop'] },
@@ -118,6 +123,21 @@ const NEUTRAL = [
   ['Hive Stand',1,'S','u','b12'],['Queen Excluder',2,'S','u','b11;weak2'],['Final Harvest',3,'A','r','d24;heal6'],
 ];
 
+// Curse cards: the price of greed. Twelve unplayable cards that ride
+// in the deck when an event's rich choice is taken. They never sting a
+// foe — held at end of turn, each one BITES the keeper instead (hp,
+// venom, weak, gold, block, a duller sting, a fogged draw, a chained
+// energy, a wasp mark), then discards. The mite market's snip is the
+// way out. Tokens: biteN sickenN frailN taxN crackN dullN fogN
+// chainN markN — read by the engine's curse bite, printed on the face.
+const CURSES = [
+  ['Wax Rot', 'bite3'], ['Mite Fever', 'sicken2'], ['Sodden Veil', 'frail1'],
+  ['Honey Tax', 'tax25'], ['Cracked Comb', 'crack6'], ['Dull Sting', 'dull1'],
+  ['Pollen Fog', 'fog1'], ['Chain of Wax', 'chain1'], ['Hollow Comb', 'bite5'],
+  ['Stolen Honey', 'tax40'], ['Wasp Mark', 'mark2'],
+  ['Exterminator’s Price', 'bite4;sicken2'],
+];
+
 function buildCards() {
   const sets = [MABEL, BRAM, WREN, SAFFRON, NEUTRAL];
   const out = [];
@@ -125,6 +145,9 @@ function buildCards() {
     set.forEach(([name, cost, type, rarity, fx], i) => {
       out.push({ id: out.length, name, cost, type, rarity, fx, keeper: keeper === 4 ? -1 : keeper });
     });
+  });
+  CURSES.forEach(([name, fx]) => {
+    out.push({ id: out.length, name, cost: 99, type: 'X', rarity: 'x', fx, keeper: -2 });
   });
   return out;
 }
@@ -240,7 +263,7 @@ const EVENTS_A = [
   ['The Pollen Flood','A golden river of pollen pours through the comb.','Ride it','card','Bottle it','gold60'],
   ['Old Keeper\'s Ghost','She points at your deck. "That one. Let it go."','Remove a card','remove','Ask for blessing','maxhp6'],
   ['The Wax Shrine','Candles of beeswax, a thousand years of wishes.','Pray','heal16','Melt an offering','upgrade'],
-  ['A Trapped Queen','A young queen buzzes in a spider\'s web.','Free her','relic','Take her crown','gold80'],
+  ['A Trapped Queen','A young queen buzzes in a spider\'s web.','Free her','relic','Take her crown','gold80;curse'],
   ['The Smoke Room','Sweet smoke. Everything slows. Everything heals.','Breathe deep','heal18','Train in the haze','upgrade'],
   ['Honey Rain','It rains honey for exactly one minute.','Open your mouth','heal12','Fill every jar','gold65'],
   ['The Mite Market','Tiny merchants, tinier prices, suspicious goods.','Buy a relic','relic','Haggle','gold55'],
@@ -248,13 +271,13 @@ const EVENTS_A = [
   ['The Broken Frame','One frame, split clean. Something glints inside.','Reach in','dmg6;relic','Leave it','heal8'],
   ['Bee Dance Lesson','An old scout teaches the waggle dance.','Learn the steps','drawcard','Sell tickets','gold50'],
   ['The Nectar Well','A well of pure nectar, guarded by nobody.','Drink','maxhp8','Fill flasks','gold70'],
-  ['A Hornet\'s Apology','"Sorry about the stinging," says the hornet.','Forgive','heal14','Demand tribute','gold75'],
+  ['A Hornet\'s Apology','"Sorry about the stinging," says the hornet.','Forgive','heal14','Demand tribute','gold75;curse'],
   ['The Wax Museum','Keepers of every age, frozen mid-smile.','Study them','upgrade','Rob the gift shop','gold60'],
   ['Pollen Ghosts','Bees of light drift through the walls.','Follow them','card','Rest among them','heal15'],
-  ['The Sting Dojo','A mantis sensei bows. "Again. Harder."','Train','sting1','Spar for gold','dmg8;gold90'],
+  ['The Sting Dojo','A mantis sensei bows. "Again. Harder."','Train','sting1','Spar for gold','dmg8;gold90;curse'],
   ['Honeycomb Maze','The walls rearrange when unobserved.','Trust the bees','relic','Mark your path','gold55'],
   ['A Dying Scout','She whispers coordinates with her last buzz.','Follow them','gold85','Comfort her','heal10;card'],
-  ['The Royal Pantry','Jars labeled with years before your birth.','Taste the oldest','maxhp7','Sell the vintage','gold95'],
+  ['The Royal Pantry','Jars labeled with years before your birth.','Taste the oldest','maxhp7','Sell the vintage','gold95;curse'],
   ['Wax Wings','A pair of wings, exactly your size. Suspicious.','Try them','card','Melt them down','gold60'],
   ['The Quiet Apiary','No buzzing. Just warm, breathing silence.','Sleep','heal20','Meditate','upgrade'],
   ['A Moth\'s Bargain','"Your shadow for my lantern-light," she offers.','Trade','relic','Refuse politely','heal9'],
@@ -262,13 +285,13 @@ const EVENTS_A = [
   ['Sugar Storm','Crystals fall like sweet hail.','Catch them','gold65','Shelter and heal','heal13'],
   ['The First Sting','A monument to the first bee who ever stung.','Touch it','sting1','Leave honey','heal12'],
   ['Ant Diplomats','Ants in tiny suits present a treaty.','Sign it','gold70','Demand a card','card'],
-  ['The Honey Vault','A door of solid wax, a keyhole of amber.','Force it','dmg7;gold110','Knock politely','relic'],
+  ['The Honey Vault','A door of solid wax, a keyhole of amber.','Force it','dmg7;gold110;curse','Knock politely','relic'],
   ['Veil of Petals','Petals drift down, soft as held breath.','Rest','heal16','Gather petals','gold50'],
   ['The Old Smoker','It still works. It remembers every keeper.','Take it','relic','Clean it for gold','gold55'],
   ['A Queenless Swarm','Ten thousand bees, looking for a leader.','Lead them','sting1','Point them home','heal14'],
-  ['The Amber Room','Bees frozen in amber, mid-dance, forever.','Free one','card','Chip a souvenir','gold75'],
+  ['The Amber Room','Bees frozen in amber, mid-dance, forever.','Free one','card','Chip a souvenir','gold75;curse'],
   ['Meadow Shrine','Clover, sunlight, a bowl of honey left for you.','Drink','heal15','Leave an offering','upgrade'],
-  ['The Wasp Nursery','Eggs, warm and humming. Future enemies, maybe friends.','Guard them','maxhp6','Steal the royal jelly','gold80'],
+  ['The Wasp Nursery','Eggs, warm and humming. Future enemies, maybe friends.','Guard them','maxhp6','Steal the royal jelly','gold80;curse'],
   ['Keeper\'s Lost Journal','Your handwriting. You don\'t remember writing it.','Read the last page','upgrade','Sell it','gold65'],
   ['The Sting Orchard','Fruit that stings back. Delicious, allegedly.','Eat one','dmg5;maxhp9','Harvest carefully','gold70'],
 ];
@@ -277,7 +300,7 @@ const EVENTS_B = [
   ['The Honey Falls','A waterfall of honey, roaring sweetly.','Swim','heal18','Bottle the falls','gold85'],
   ['Moth Lanterns','Moths carry tiny lanterns through the dark comb.','Follow','card','Trade stories','heal12'],
   ['The Wax Oracle','She reads your future in melted wax.','Hear it','upgrade','Ask about gold','gold70'],
-  ['A Beetle\'s Hoard','Shiny things, guarded by a very proud beetle.','Challenge him','dmg8;gold100','Flatter him','gold55'],
+  ['A Beetle\'s Hoard','Shiny things, guarded by a very proud beetle.','Challenge him','dmg8;gold100;curse','Flatter him','gold55'],
   ['The Pollen Archive','Dust of a thousand summers, filed by year.','Study','card','Sneeze','heal9'],
   ['Queen\'s Old Crown','Too big for you. Perfect for selling.','Wear it anyway','maxhp7','Sell it','gold90'],
   ['The Sting Choir','Bees harmonize. Your skin prickles, pleasantly.','Join in','sting1','Record and sell','gold60'],
@@ -292,20 +315,20 @@ const EVENTS_B = [
   ['The Sting Museum','Every famous sting, preserved in amber.','Study technique','sting1','Gift shop','gold58'],
   ['Honey Moon','A second moon, made entirely of honey.','Make a wish','heal16','Harvest moonlight','gold72'],
   ['A Mantis Tea House','The mantis pours. The tea is excellent.','Drink','heal14','Ask for secrets','card'],
-  ['The Comb Bank','Bees deposit honey. Interest is generous.','Deposit','gold75','Rob it','dmg10;gold130'],
+  ['The Comb Bank','Bees deposit honey. Interest is generous.','Deposit','gold75','Rob it','dmg10;gold130;curse'],
   ['Pollen Snow','Soft gold snow, warm to the touch.','Play in it','heal12','Shovel and sell','gold62'],
-  ['The Last Flower','One flower left in the whole meadow.','Protect it','maxhp8','Pick it','gold88'],
+  ['The Last Flower','One flower left in the whole meadow.','Protect it','maxhp8','Pick it','gold88;curse'],
   ['Wasp Poetry','A wasp recites. It is, annoyingly, beautiful.','Applaud','card','Critique it','dmg6;gold70'],
   ['The Honey Throne','Empty. Waiting. It fits you perfectly.','Sit','sting1','Sell the cushion','gold68'],
   ['Amber Rain','Amber drops, each holding a tiny bee.','Catch one','relic','Catch many','gold78'],
   ['The Quiet Comb','A comb where sound goes to rest.','Rest','heal19','Listen closely','upgrade'],
   ['A Frog\'s Advice','"Ribbit," says the frog, wisely.','Heed it','card','Pay for more','gold52'],
-  ['The Sting Festival','Bees celebrate the first sting of spring.','Dance','heal13','Win the contest','dmg5;gold95'],
+  ['The Sting Festival','Bees celebrate the first sting of spring.','Dance','heal13','Win the contest','dmg5;gold95;curse'],
   ['Wax River','A river of warm wax, flowing uphill.','Float','heal15','Pan for amber','gold74'],
   ['The Keeper\'s Mirror','You, but older. She winks.','Ask her secret','upgrade','Ask about gold','gold66'],
   ['Honeycomb Heart','The hive\'s heart, beating slow and gold.','Touch it','maxhp9','Listen','heal16'],
   ['A Cricket\'s Song','The song makes your hands steadier.','Learn it','upgrade','Tip the singer','gold48'],
-  ['The Final Frame','One frame left unharvested, by ancient law.','Harvest it','gold120','Honor the law','heal18'],
+  ['The Final Frame','One frame left unharvested, by ancient law.','Harvest it','gold120;curse','Honor the law','heal18'],
   ['Bee Ghost Parade','Translucent bees march, banners high.','March with them','sting1','Watch and rest','heal14'],
   ['The Nectar Thief','Caught red-handed, a very small mouse.','Forgive','heal11','Fine him','gold64'],
   ['Sunlit Apiary','Your home, exactly as you left it. Almost.','Rest at home','heal21','Check the stores','gold82'],
@@ -313,8 +336,155 @@ const EVENTS_B = [
 export const EVENTS = [...EVENTS_A, ...EVENTS_B].map(([title, text, a, fxA, b, fxB], i) =>
   ({ id: i, title, text, choices: [{ label: a, fx: fxA }, { label: b, fx: fxB }] }));
 
+// [name, icon, effect, value, hue] — 24 potions for a 3-slot belt.
+// Every bottle does what its label says the moment it is drunk in
+// battle: mend, armour, energy, draw, a sharper sting this turn (or
+// for the run), a swarm blast, or a status poured over every foe.
+const POTION_ROWS = [
+  ['Honey Draught', '♥', 'heal', 18, '#e23b3b'],
+  ['Wax Tonic', '⛨', 'block', 16, '#2b6cb0'],
+  ['Nectar Shot', '⬣', 'energy', 2, '#d98e04'],
+  ['Pollen Snuff', '◎', 'draw', 3, '#7c4dbd'],
+  ['Sting Venom', '◆', 'stingT', 3, '#d64570'],
+  ['Swarm Flask', '⚔', 'dmgAll', 14, '#f2762e'],
+  ['Amber Acid', '▼', 'vulnAll', 2, '#6b46c1'],
+  ['Smoke Bomb', '☁', 'weakAll', 2, '#5b6b7a'],
+  ['Royal Jelly', '♛', 'str', 2, '#b7791f'],
+  ['Silk Oil', '✋', 'dex', 2, '#2a9d8f'],
+  ['Propolis Brew', '♜', 'thorns', 5, '#5e8c31'],
+  ['Hornet Poison', '☣', 'venomAll', 6, '#7cb518'],
+  ['Queen’s Cordial', '♥', 'heal', 26, '#c2185b'],
+  ['Cathedral Wax', '⛨', 'block', 24, '#1d4e89'],
+  ['Sun Nectar', '⬣', 'energy', 3, '#e8a13c'],
+  ['Bee Dance Dust', '◎', 'draw', 4, '#9b5de5'],
+  ['Empire Venom', '◆', 'stingT', 5, '#a4133c'],
+  ['Honey Avalanche', '⚔', 'dmgAll', 20, '#d95d14'],
+  ['Cleanse Cordial', '✿', 'cleanse', 10, '#57a64b'],
+  ['Golden Elixir', '●', 'gold', 60, '#c99700'],
+  ['Heart of the Comb', '⬢', 'maxhp', 6, '#e25822'],
+  ['Sting Eternal Drop', '◆', 'stingRun', 1, '#8e2447'],
+  ['Ghost Veil Mist', '☁', 'weakAll', 3, '#4a5568'],
+  ['Final Harvest', '⚔', 'dmgAll', 26, '#b91c1c'],
+];
+export const POTIONS = POTION_ROWS.map(([name, icon, fx, value, hue], i) =>
+  ({ id: i, name, icon, fx, value, hue }));
+export const POTION_TEXT = {
+  heal: (v) => `Heal ${v}`, block: (v) => `Gain ${v} block`,
+  energy: (v) => `Gain ${v} energy`, draw: (v) => `Draw ${v} cards`,
+  stingT: (v) => `+${v} sting this turn`, stingRun: (v) => `+${v} sting for the run`,
+  dmgAll: (v) => `Deal ${v} to ALL foes`, vulnAll: (v) => `ALL foes +${v} vulnerable`,
+  weakAll: (v) => `ALL foes +${v} weak`, venomAll: (v) => `ALL foes +${v} venom`,
+  str: (v) => `+${v} strength`, dex: (v) => `+${v} dexterity`,
+  thorns: (v) => `+${v} thorns`, cleanse: (v) => `Heal ${v}, clear venom and weak`,
+  gold: (v) => `Gain ${v} gold`, maxhp: (v) => `+${v} max HP`,
+};
+
+// [name, icon, condition, metric, target] — 24 trophies, each a real
+// threshold over the run ledger (stings, foes down, heat, grade…), so a
+// climb earns visible honours on the way up, not only a score at the end.
+const ACHIEVEMENT_ROWS = [
+  ['First Sting', '◆', 'land 1 sting', 'stings', 1],
+  ['Swarm Hand', '🐝', 'land 50 stings in a run', 'stings', 50],
+  ['Full Hive', '⬢', 'land 120 stings in a run', 'stings', 120],
+  ['Honey Storm', '🌩', 'deal 500 sting damage', 'stingDamage', 500],
+  ['Hive Tempest', '🌀', 'deal 1,500 sting damage', 'stingDamage', 1500],
+  ['Foe Breaker', '⚔', 'down 10 foes', 'foesDown', 10],
+  ['Court Cleaner', '♜', 'down 25 foes', 'foesDown', 25],
+  ['Battle Tested', '⛨', 'win 5 battles', 'battles', 5],
+  ['Long Climb', '🪜', 'reach floor 10', 'floor', 10],
+  ['Top Comb', '👑', 'reach floor 15', 'floor', 15],
+  ['Relic Keeper', '✦', 'hold 5 relics', 'relics', 5],
+  ['Relic Engine', '⚙', 'hold 8 relics', 'relics', 8],
+  ['Full Frames', '▦', 'grow the deck to 16 cards', 'deck', 16],
+  ['Honey Rich', '●', 'hold 250 gold', 'gold', 250],
+  ['Bottle Opener', '🧪', 'drink 5 potions', 'potionsUsed', 5],
+  ['Wax Smith', '⚒', 'forge 3 cards', 'forged', 3],
+  ['Heat Walker', '🔥', 'climb at HIVE HEAT 5+', 'heat', 5],
+  ['Exterminator’s Season', '☠', 'climb at HIVE HEAT 10', 'heat', 10],
+  ['Royal Sting', '♛', 'raise sting to 10 per held card', 'stingValue', 10],
+  ['Untouched Veil', '✿', 'reach floor 5 at full hp', 'untouched', 1],
+  ['Grade B Keeper', 'B', 'score 8,500 points', 'score', 8500],
+  ['Grade S Keeper', 'S', 'score 16,000 points', 'score', 16000],
+  ['Hive Saved', '🏆', 'sting the Exterminator down', 'victory', 1],
+  ['Season’s Crown', '🌟', 'win at HIVE HEAT 5+', 'hotVictory', 1],
+];
+export const ACHIEVEMENTS = ACHIEVEMENT_ROWS.map(([name, icon, text, metric, target], i) =>
+  ({ id: i, name, icon, text, metric, target }));
+
+// Elite mutations: every elite foe wears one of twelve named affixes,
+// previewed on its map node before you choose the route and printed
+// under its feet in battle. Each is a real engine rule, never a label:
+// armour that regrows, thorns that answer the sting, a veil that sheds
+// statuses, a cracked shell the sting punishes, and so on.
+const MUTATION_ROWS = [
+  ['ARMORED', '⛨', 'starts +12 block, +6 every turn', '#5b7fa6'],
+  ['THORNY', '🌵', 'sting and cards bite back 3', '#3f9d63'],
+  ['VENOMOUS', '☣', 'its hits add 2 venom', '#7ac74f'],
+  ['ENRAGED', '🔥', 'below half hp: +2 strength', '#d92b2b'],
+  ['VAMPIRIC', '🩸', 'heals half the damage it deals', '#b03060'],
+  ['SWIFT', '💨', 'strikes twice, second at half', '#3aa6a0'],
+  ['REGENERATING', '✿', 'heals 6 every turn', '#e58bb1'],
+  ['VEILED', '◐', 'immune to vulnerable and weak', '#6b5a8f'],
+  ['GREEDY', '●', 'its hits steal 15 gold', '#c9930a'],
+  ['CRACKED', '💥', 'held-card sting deals +50%', '#f2762e'],
+  ['SWARMING', '🐝', '+1 strength per living ally', '#d9a404'],
+  ['COLOSSAL', '♜', '+30% hp, +2 attack', '#8a5a2b'],
+];
+export const MUTATIONS = MUTATION_ROWS.map(([name, icon, text, hue], i) =>
+  ({ id: i, name, icon, text, hue }));
+
+// Dawn gifts: the opening choice. Every run is dealt three of these
+// twelve at the hive gate and keeps exactly one — a relic, a sharper
+// sting, a thinner deck, gold with a curse riding along — so the
+// first decision of the climb already bends the whole build.
+const GIFT_ROWS = [
+  ['Queen’s Relic', '✦', 'gain a random relic', 'relic', '#b7791f'],
+  ['Gilded Curse', '●', '+180 gold, gain a curse card', 'goldcurse', '#6b46c1'],
+  ['Ghost’s Snip', '✂', 'remove 2 starter cards', 'snip', '#5b6b7a'],
+  ['Deep Comb', '♥', '+12 max HP', 'maxhp', '#e23b3b'],
+  ['Sharper Dawn', '♛', '+1 sting for the run', 'sting', '#d64570'],
+  ['Full Belt', '🧪', 'fill the potion belt, +40 gold', 'belt', '#2a9d8f'],
+  ['Twin Forge', '⚒', 'forge your 2 best cards', 'forge', '#f2762e'],
+  ['Royal Draft', '▦', 'add a random rare card', 'rare', '#7c4dbd'],
+  ['Honey Purse', '●', '+120 gold', 'gold', '#c99700'],
+  ['Wax Armour', '⛨', 'start every battle +6 block', 'block', '#2b6cb0'],
+  ['Pollen Satchel', '✋', 'draw +2 on turn 1 of every battle', 'draw', '#3f9d63'],
+  ['Thorn Crown', '🌵', '+3 thorns every battle', 'thorns', '#5e8c31'],
+];
+export const GIFTS = GIFT_ROWS.map(([name, icon, text, fx, hue], i) =>
+  ({ id: i, name, icon, text, fx, hue }));
+
+// The eleven statuses, one table for keeper and foe alike: block,
+// vulnerable, weak and venom ride both sides; strength, dexterity,
+// thorns and sting surge are the keeper's engine (foes wear strength
+// too); marked, fog and chained are what held curses leave behind.
+// Every plate in battle and every row in the guide reads this table,
+// so a status can never mean one thing on a card and another at feet.
+const STATUS_ROWS = [
+  ['block', '⛨', 'BLOCK', 'soaks first', '#2b6cb0'],
+  ['vuln', '◎', 'VULNERABLE', '+50% taken', '#d64570'],
+  ['weak', '▼', 'WEAK', 'atk −25%', '#6b46c1'],
+  ['venom', '☣', 'VENOM', 'ticks hp/turn', '#5e8c31'],
+  ['str', '▲', 'STRENGTH', '+atk each', '#f2762e'],
+  ['dex', '✋', 'DEXTERITY', '+block/cards', '#2a9d8f'],
+  ['thorns', '🌵', 'THORNS', 'hits back', '#5e8c31'],
+  ['sting', '◆', 'STING SURGE', 'this turn', '#d98e04'],
+  ['mark', '✚', 'MARKED', 'hits harder', '#b91c1c'],
+  ['fog', '≋', 'POLLEN FOG', 'draw fewer', '#5b6b7a'],
+  ['chain', '⛓', 'CHAINED', 'less energy', '#4a2c04'],
+];
+export const STATUSES = STATUS_ROWS.map(([key, icon, name, text, hue]) =>
+  ({ key, icon, name, text, hue }));
+export const STATUS_BY_KEY = Object.fromEntries(STATUSES.map((s) => [s.key, s]));
+
 export const COUNTS = {
-  keepers: KEEPERS.length, cards: CARDS.length, foes: FOES.length,
+  keepers: KEEPERS.length,
+  cards: CARDS.filter((c) => c.type !== 'X').length,
+  curses: CARDS.filter((c) => c.type === 'X').length,
+  foes: FOES.length,
+  mutations: MUTATIONS.length,
   bosses: FOES.filter((f) => f.kind === 'b').length,
-  relics: RELICS.length, events: EVENTS.length, floors: 15, acts: 3,
+  relics: RELICS.length, events: EVENTS.length, potions: POTIONS.length,
+  trophies: ACHIEVEMENTS.length, gifts: GIFTS.length, statuses: STATUSES.length,
+  floors: 15, acts: 3,
 };
