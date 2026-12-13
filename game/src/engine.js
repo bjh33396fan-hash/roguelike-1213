@@ -3,6 +3,9 @@
 // when you end your turn, every card left in your hand stings a foe for your
 // sting value before it is discarded. Holding cards is an attack. Pure
 // logic, no DOM, so the same engine drives the page and the test robot.
+// Every run also keeps a ledger — battles, foes down, stings and sting
+// damage — scored into one number and an S–D grade, so a finished run
+// settles into a result worth sharing, seed included.
 
 import { KEEPERS, CARDS, FOES, RELICS, EVENTS, cardByName } from './data.js';
 
@@ -73,7 +76,7 @@ export function newRun(keeperId, seed) {
     relics: [], stingBonus: 0, floor: 0, pos: -1, screen: 'map',
     map: genMap(rng), battle: null, reward: null, event: null, shop: null,
     log: [`${keeper.name} enters the hive. Hold your hand — leftover cards sting.`],
-    stats: { battles: 0, stings: 0, stingDamage: 0, cardsPlayed: 0 },
+    stats: { battles: 0, foesDown: 0, stings: 0, stingDamage: 0, cardsPlayed: 0 },
   };
   s.rng = rng;
   return s;
@@ -269,6 +272,7 @@ function checkBattleEnd(s) {
   const b = s.battle;
   if (!b || b.foes.some((f) => f.hp > 0)) return false;
   b.over = true;
+  s.stats.foesDown += b.foes.length;
   const node = b.node;
   const gold = Math.round((node.type === 'boss' ? 90 : node.type === 'elite' ? 55 : 24)
     * (1 + relicSum(s, 'goldBonus') / 100) * (0.85 + s.rng() * 0.4));
@@ -433,4 +437,31 @@ export function botRun(keeperId, seed) {
     } else break;
   }
   return s;
+}
+
+// --- The run ledger: one score and grade for the whole climb. Floors and
+// the final win dominate, sting volume is the signature term, and the
+// deck/relic/gold economy counts for the rest. The same score shows live
+// on the reward screen as grade pace, then settles on the end panel.
+export function runScore(s) {
+  const t = s.stats;
+  return s.floor * 400 + t.battles * 120 + t.foesDown * 90
+    + t.stings * 6 + t.stingDamage * 2 + t.cardsPlayed * 4
+    + s.relics.length * 180 + s.deck.length * 25 + s.gold * 2
+    + Math.max(0, s.hp) * 15 + (s.screen === 'victory' ? 3000 : 0);
+}
+export function runGrade(score) {
+  if (score >= 16000) return 'S';
+  if (score >= 12000) return 'A';
+  if (score >= 8500) return 'B';
+  if (score >= 5500) return 'C';
+  return 'D';
+}
+export function shareLine(s) {
+  const score = runScore(s);
+  const fate = s.screen === 'victory' ? 'saved the Last Hive'
+    : s.screen === 'defeat' ? `fell on floor ${s.floor}` : `reached floor ${s.floor}`;
+  return `STINGKEEPER · ${s.keeper.name} ${fate} · ${score.toLocaleString('en-US')} pts`
+    + ` · grade ${runGrade(score)} · ${s.stats.stings} stings for ${s.stats.stingDamage}`
+    + ` · seed ${s.seed} — hold your hand, leftover cards sting`;
 }

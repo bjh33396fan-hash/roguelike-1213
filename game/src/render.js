@@ -8,12 +8,27 @@
 // has its own composition: the map is three tinted act bands with boss
 // gates and a YOU marker, the reward panel carries the 15-floor progress
 // trail, and a boss battle gets a dusk comb arch and a final-floor plate
-// so no two screenshots read as the same layout. The counts strip is
-// computed from the data tables, so it can never lie.
+// so no two screenshots read as the same layout. Combat reads as impact,
+// not arithmetic: sting arcs glow, bees dive with motion streaks, struck
+// foes recoil, and each foe's hp bar ghosts the exact segment the held
+// hand is about to remove, with the surviving hp printed beside it. The
+// story is on screen too: the map names all four keepers and the foe
+// waiting on floor 15, so the climb reads as a rescue with a destination,
+// not a ladder of rooms. The run settles too: the reward screen carries
+// a live ledger strip (score, grade pace, sting totals, seed) and the
+// end panel grades the whole climb S–D with a shareable result line.
+// Sound is part of the surface too: the top bar carries a ♪ SOUND toggle
+// on every screen, wired to the synth in audio.js. So is the field guide:
+// a ? GUIDE button on every screen opens the codex — the sting rule in
+// three steps, the controls, and a keyword glossary whose counts are
+// read off the card table, so a new keeper can decode every chip on a
+// card face without leaving the run. The counts strip is computed from
+// the data tables, so it can never lie.
 
 import { KEEPERS, CARDS, RELICS, RELIC_TEXT, COUNTS } from './data.js';
 import { keeperSVG, foeSVG, ICONS } from './art.js';
-import { cardText, intentText, reachable, stingOf, relicSum } from './engine.js';
+import { cardText, intentText, reachable, stingOf, relicSum,
+  runScore, runGrade, shareLine } from './engine.js';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const TYPE_NAME = { A: 'ATTACK', S: 'SKILL', P: 'POWER' };
@@ -26,9 +41,11 @@ export function countsStrip() {
     <span><b>${COUNTS.relics}</b> RELICS</span><span><b>${COUNTS.events}</b> EVENTS</span>
     <span><b>${COUNTS.floors}</b> FLOORS · <b>${COUNTS.acts}</b> ACTS</span></div>`;
 }
-export function topbar(s) {
+export function topbar(s, muted = false) {
+  const sound = `<button class="pill sound-btn" data-action="sound" title="Toggle sound">${muted ? '♪ SOUND OFF' : '♪ SOUND ON'}</button>`;
+  const guide = `<button class="pill guide-btn" data-action="guide" title="Field guide (G)">? GUIDE</button>`;
   if (!s) return `<div id="topbar"><div class="logo">STINGKEEPER<small>HOLD YOUR HAND · LEFTOVER CARDS STING</small></div>
-    <span class="pill">A roguelike deckbuilder in the last great hive</span></div>`;
+    <span class="pill">A roguelike deckbuilder in the last great hive</span>${guide}${sound}</div>`;
   const relics = s.relics.slice(-10).map((id) =>
     `<span title="${esc(RELICS[id].name)}: ${esc(RELIC_TEXT[RELICS[id].fx](RELICS[id].value))}">${RELICS[id].icon}</span>`).join('');
   return `<div id="topbar">
@@ -38,7 +55,7 @@ export function topbar(s) {
     <span class="pill">▤ deck ${s.deck.length}</span>
     <span class="pill sting-pill">◆ STING ${stingOf(s)} / held card</span>
     <span class="pill">⬢ floor ${Math.max(1, s.floor)}/15 · act ${Math.min(3, Math.ceil(Math.max(1, s.floor) / 5))}</span>
-    <div id="relic-row">${relics}</div></div>`;
+    ${guide}${sound}<div id="relic-row">${relics}</div></div>`;
 }
 // Layered daylight apiary: sun-washed comb wall, stacked hive towers and
 // fruit trees in the mid-ground, hanging comb and a flower meadow in front.
@@ -216,20 +233,35 @@ function stingTrails(s, preview) {
     sim[t].block -= blocked; sim[t].hp -= (dmg - blocked);
     const x1 = cardCenter(i), y1 = 512, x2 = foeCenter(t) - 40 + (i % 3) * 34, y2 = 318;
     const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 118 - (i % 3) * 26;
+    const bx = (x1 + 2 * mx + x2) / 4, by = (y1 + 2 * my + y2) / 4;
+    // Glow underlay + dotted core + a diving bee with speed streaks: the
+    // swarm must read as motion at thumbnail size, not as decoration.
     arcs += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none"
-        stroke="#d64570" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" opacity=".9"/>
-      <g transform="translate(${(x1 + 2 * mx + x2) / 4} ${(y1 + 2 * my + y2) / 4})">
-        <ellipse rx="17" ry="12" fill="#f7c948" stroke="#3a2a12" stroke-width="3"/>
-        <path d="M-5 -11 v22 M4 -12 v24" stroke="#3a2a12" stroke-width="5"/>
-        <ellipse cx="-3" cy="-16" rx="12" ry="7" fill="#fff" opacity=".85" transform="rotate(-24)"/>
-        <circle cx="16" cy="-2" r="6" fill="#3a2a12"/></g>`;
+        stroke="#ffd166" stroke-width="13" stroke-linecap="round" opacity=".45"/>
+      <path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none"
+        stroke="#d64570" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round" opacity=".95"/>
+      <g stroke="#d64570" stroke-width="4" stroke-linecap="round" opacity=".55">
+        <path d="M${bx - 58} ${by + 16} l34 -8 M${bx - 64} ${by + 30} l30 -6"/></g>
+      <g transform="translate(${bx} ${by}) rotate(18)">
+        <ellipse rx="21" ry="15" fill="#f7c948" stroke="#3a2a12" stroke-width="3.5"/>
+        <path d="M-6 -14 v28 M5 -15 v30" stroke="#3a2a12" stroke-width="6"/>
+        <ellipse cx="-4" cy="-20" rx="15" ry="8" fill="#fff" opacity=".9" transform="rotate(-24)"/>
+        <circle cx="20" cy="-2" r="7" fill="#3a2a12"/>
+        <path d="M26 4 l14 5 l-14 4z" fill="#3a2a12"/></g>`;
   }
   // Bursts sit off the foe's left shoulder, never over the face or torso:
   // the damage number reads at a glance and the modelling stays visible.
   const bursts = preview.perFoe.map((dmg, i) => {
     if (!dmg) return '';
     const x = foeCenter(i) - foeW / 2 + 30, y = 300;
+    // Shock ring + spark spokes around the burst: impact, not a label.
+    const sparks = Array.from({ length: 8 }, (_, k) => {
+      const a = k * Math.PI / 4 + 0.4;
+      return `<path d="M${Math.cos(a) * 58} ${Math.sin(a) * 58} l${Math.cos(a) * 22} ${Math.sin(a) * 22}"/>`;
+    }).join('');
     return `<g transform="translate(${x} ${y}) scale(.84)">
+      <circle r="66" fill="none" stroke="#ffd166" stroke-width="7" opacity=".8"/>
+      <g stroke="#f2762e" stroke-width="6" stroke-linecap="round">${sparks}</g>
       <path d="M0 -52 L13 -20 L46 -34 L28 -6 L58 4 L28 14 L44 42 L12 26 L2 56 L-10 26 L-42 40 L-26 12 L-56 2 L-26 -8 L-42 -36 L-12 -20 Z"
         fill="#d92b2b" stroke="#fff" stroke-width="4"/>
       <text text-anchor="middle" dy="11" font-size="${dmg >= 100 ? 24 : 31}" font-weight="900" fill="#fff">-${dmg}</text></g>`;
@@ -251,13 +283,20 @@ export function battleHTML(s) {
       foe.venom ? `<span class="chip">☣ ${foe.venom}</span>` : '',
       foe.str ? `<span class="chip">STR +${foe.str}</span>` : '',
     ].join('');
-    return `<div class="foe-slot ${foe.hp <= 0 ? 'dead' : ''} ${b.target === i ? 'targeted' : ''}"
+    // The ghost segment is the exact hp the held hand removes at end of
+    // turn (same simulation as the banner), so the forecast is visible
+    // on the foe itself; struck foes recoil away from the swarm.
+    const dmg = preview.perFoe[i] || 0;
+    const after = Math.max(0, foe.hp - dmg);
+    const ghost = dmg > 0 && foe.hp > 0
+      ? `<div class="ghost" style="left:${after / foe.maxHp * 100}%;width:${Math.min(dmg, foe.hp) / foe.maxHp * 100}%"></div>` : '';
+    return `<div class="foe-slot ${foe.hp <= 0 ? 'dead' : ''} ${dmg > 0 ? 'hit' : ''} ${b.target === i ? 'targeted' : ''}"
         data-action="target" data-arg="${i}">
       ${foe.hp > 0 ? `<div class="intent ${intent.kind}">${intent.icon} ${intent.label}</div>` : ''}
       <div class="status-chips">${chips}</div>
       ${foeSVG(foe, foe.kind === 'b')}
-      <div class="foe-hp"><div class="bar"><div style="width:${Math.max(0, foe.hp / foe.maxHp * 100)}%"></div></div>
-      <span class="lbl">${esc(foe.name)} · ${Math.max(0, foe.hp)}/${foe.maxHp}</span></div></div>`;
+      <div class="foe-hp"><div class="bar"><div style="width:${Math.max(0, foe.hp / foe.maxHp * 100)}%"></div>${ghost}</div>
+      <span class="lbl">${esc(foe.name)} · ${Math.max(0, foe.hp)}/${foe.maxHp}${dmg > 0 ? ` <b class="after">→ ${after}</b>` : ''}</span></div></div>`;
   }).join('');
   const hand = b.hand.map((entry, i) =>
     cardHTML(entry, { action: 'play', arg: i, sting, unplayable: CARDS[entry.id].cost > b.energy })).join('');
@@ -305,6 +344,44 @@ export function titleHTML() {
       <b>don't</b> play stings a foe at end of turn — sometimes the best attack is a full hand.
       Choose your keeper:</div>
     <div class="keeper-row">${keepers}</div></div></div>`;
+}
+
+// The field guide: how the sting rule works, how to drive the game, and
+// what every keyword chip on a card face means. Family counts are read
+// off the 240-card table at render time, so the codex can never drift
+// from the deck it describes.
+const KEYWORD_TEXT = {
+  STING: 'raises this turn’s sting — every held card hits harder',
+  RETAIN: 'stays in hand at end of turn, so it stings again',
+  DRAW: 'draws more cards — a fuller hand is a bigger sting',
+  VENOM: 'poison that ticks on the foe every turn',
+  CONTROL: 'vulnerable (+50% damage taken) or weak (−25% attack)',
+  BLOCK: 'wax armour that soaks the shown intent',
+  ATTACK: 'direct damage, single foe or ALL FOES',
+  HEAL: 'mends the keeper mid-climb',
+  ENERGY: 'extra energy to play — or to hold — more cards',
+  THORNS: 'attackers sting themselves on your comb',
+  EXHAUST: 'leaves the deck for this battle once played',
+};
+export function guideHTML() {
+  const rows = FAMILIES.map(([name, re]) => {
+    const n = CARDS.filter((c) => re.test(c.fx)).length;
+    return `<div class="guide-row"><span class="guide-kw">${name}</span>
+      <span class="guide-def">${KEYWORD_TEXT[name]}</span><b>${n} cards</b></div>`;
+  }).join('');
+  return `<div id="guide-overlay"><div class="panel guide-panel">
+    <h2>⬢ Keeper’s field guide</h2>
+    <div class="guide-steps">
+      <div><b>1 · HOLD</b><span>Cards left in hand at end of turn each sting a foe — a full hand is an attack that costs no energy.</span></div>
+      <div><b>2 · READ</b><span>Red plates show each foe’s intent. Block the big hits, let the small ones land, keep cards for the sting.</span></div>
+      <div><b>3 · CLIMB</b><span>Draft after every battle, take relics from elites, and reach the Exterminator on floor 15.</span></div>
+    </div>
+    <p class="guide-controls">Click a card to play it · click a foe to target · keys <b>1–9</b> play,
+      <b>Space</b> ends the turn · <b>G</b> opens this guide · <b>Esc</b> closes it.</p>
+    <h3>Keyword codex · ${COUNTS.cards} cards</h3>
+    <div class="guide-grid">${rows}</div>
+    <button class="btn" data-action="guide-close">Back to the hive</button>
+    </div></div>`;
 }
 
 const NODE_LABEL = { battle: 'Battle', elite: 'Elite — relic', boss: 'BOSS', event: 'Event',
@@ -360,6 +437,13 @@ export function mapHTML(s) {
     return `<div class="floor-lbl" style="top:${y}px">F${row[0].floor}</div>`;
   }).join('');
   const legend = Object.entries(NODE_LABEL).map(([k, v]) => `<span>${ICONS[k]} ${v}</span>`).join('');
+  // The roster and the destination: all four keepers by face and name
+  // (the counts strip alone never proved they exist), the current keeper
+  // ringed, and the Exterminator named as the floor-15 goal.
+  const roster = KEEPERS.map((k) => `<div class="roster-keeper ${k.id === s.keeper.id ? 'current' : ''}">
+      <div class="roster-art">${keeperSVG(k)}</div>
+      <div class="roster-name">${esc(k.name)}${k.id === s.keeper.id ? ' · YOU' : ''}</div>
+      <div class="roster-sting">◆ sting ${k.sting}</div></div>`).join('');
   const relicList = s.relics.length
     ? s.relics.slice(-3).map((id) => `<li>${RELICS[id].icon} <b>${esc(RELICS[id].name)}</b> — ${esc(RELIC_TEXT[RELICS[id].fx](RELICS[id].value))}</li>`).join('')
     : '<li>No relics yet — elites and treasure hold them.</li>';
@@ -378,6 +462,9 @@ export function mapHTML(s) {
         <p class="build-line">BUILD&nbsp; ${buildLine(s, 4)}</p></div>
       <div class="side-box"><h3>Rooms · relics ${s.relics.length}/${COUNTS.relics}</h3>
         <div class="legend">${legend}</div><ul style="margin-top:8px">${relicList}</ul></div>
+      <div class="side-box roster-box"><h3>⬢ ${COUNTS.keepers} keepers · save the Last Hive</h3>
+        <div class="roster-row">${roster}</div>
+        <p class="roster-goal">☠ <b>Exterminator</b> waits on F15.</p></div>
     </div></div></div>`;
 }
 
@@ -414,10 +501,21 @@ export function rewardHTML(s) {
   const progress = `<div class="reward-progress"><span class="rp-label">FLOOR ${s.floor}/15 · ACT ${Math.ceil(s.floor / 5)}</span>
     <span class="rp-dots">${dots}</span>
     <span class="rp-label">${s.floor % 5 === 0 ? 'BOSS DOWN — ACT CLEARED' : 'NEXT GATE F' + (Math.ceil(s.floor / 5) * 5)}</span></div>`;
+  // Live ledger: the run's score and grade pace so far, sting totals and
+  // the seed — the settlement the end panel will grade, visible mid-climb.
+  const score = runScore(s);
+  const ledger = `<div class="ledger-strip"><span class="ledger-title">⬢ RUN LEDGER</span>
+    <span><b>${score.toLocaleString('en-US')}</b> pts</span>
+    <span>grade pace <b class="grade-chip">${runGrade(score)}</b></span>
+    <span>◆ ${s.stats.stings} stings · ${s.stats.stingDamage} dmg</span>
+    <span>⚔ ${s.stats.foesDown} foes down</span>
+    <span>seed ${s.seed}</span></div>`;
   return `<div class="scene">${backdrop}<div class="panel reward-panel">
     <h2>${r.treasure !== undefined ? '⬢ Treasure room' : 'Victory — draft a card'}</h2>
-    <p>${r.gold ? `+${r.gold} gold. ` : ''}Pick one card to feed the build — or skip to keep the deck lean.</p>
+    <p>${r.gold ? `+${r.gold} gold. ` : ''}${esc(s.keeper.name)} ${esc(s.keeper.title)} climbs on —
+      pick one card to feed the build, or skip to keep the deck lean. The Exterminator is ${15 - s.floor} floors up.</p>
     ${progress}
+    ${ledger}
     ${cards ? `<div class="reward-cards">${cards}</div>` : ''}
     ${buildPanel}
     <div class="reward-foot">${relic}
@@ -454,12 +552,31 @@ export function panelHTML(s) {
   }
   if (s.screen === 'victory' || s.screen === 'defeat') {
     const win = s.screen === 'victory';
-    return `<div class="scene">${backdrop}<div class="panel">
-      <h1>${win ? '⬢ THE HIVE IS SAFE' : 'The hive goes quiet…'}</h1>
-      <p>${win ? `${esc(s.keeper.name)} stung the Exterminator down. The bees dance until dawn.`
-               : `${esc(s.keeper.name)} fell on floor ${s.floor}. The bees remember.`}</p>
-      <p>◆ ${s.stats.stings} stings for ${s.stats.stingDamage} damage ·
-         ▤ ${s.deck.length} cards · ${s.relics.length} relics · ${s.stats.battles} battles</p>
+    const score = runScore(s);
+    const grade = runGrade(score);
+    const epitaph = win
+      ? (grade === 'S' ? 'A flawless swarm — the comb will sing of this keeper.'
+        : 'The bees dance until dawn, and the Last Hive stands.')
+      : (s.floor >= 11 ? 'So close to the top comb. The bees remember the way.'
+        : 'The hive goes quiet, but every sting taught the swarm.');
+    const cell = (label, value) =>
+      `<div class="ledger-cell"><b>${value}</b><small>${label}</small></div>`;
+    return `<div class="scene">${backdrop}<div class="panel end-panel">
+      <div class="end-head"><div class="end-art">${keeperSVG(s.keeper, win ? 'sting' : 'idle')}</div>
+        <div><h1>${win ? '⬢ THE HIVE IS SAFE' : 'The hive goes quiet…'}</h1>
+        <p>${win ? `${esc(s.keeper.name)} stung the Exterminator down.`
+                 : `${esc(s.keeper.name)} fell on floor ${s.floor}.`} ${epitaph}</p></div>
+        <div class="grade-badge grade-${grade}">${grade}<small>GRADE</small></div></div>
+      <div class="end-score">${score.toLocaleString('en-US')}<small> RUN POINTS</small></div>
+      <div class="ledger-grid">
+        ${cell('FLOOR', `${s.floor}/15`)}${cell('BATTLES', s.stats.battles)}
+        ${cell('FOES DOWN', s.stats.foesDown)}${cell('STINGS', s.stats.stings)}
+        ${cell('STING DAMAGE', s.stats.stingDamage)}${cell('CARDS PLAYED', s.stats.cardsPlayed)}
+        ${cell('DECK · RELICS', `${s.deck.length} · ${s.relics.length}`)}
+        ${cell('HP LEFT', `${Math.max(0, s.hp)}/${s.maxHp}`)}
+      </div>
+      <div class="share-row"><input id="share-line" readonly value="${esc(shareLine(s))}">
+        <button class="btn alt" data-action="share">Copy result</button></div>
       <button class="btn" data-action="restart">New run</button></div></div>`;
   }
   return '';

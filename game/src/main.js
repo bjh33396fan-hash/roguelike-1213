@@ -4,10 +4,12 @@
 
 import { CARDS, FOES, cardByName } from './data.js';
 import * as E from './engine.js';
-import { topbar, countsStrip, titleHTML, battleHTML, mapHTML, rewardHTML, panelHTML } from './render.js';
+import { topbar, countsStrip, titleHTML, battleHTML, mapHTML, rewardHTML, panelHTML, guideHTML } from './render.js';
+import { sfx, isMuted, toggleMuted } from './audio.js';
 
 const stage = document.getElementById('stage');
 let state = null;
+let showGuide = false;
 const params = new URLSearchParams(location.search);
 
 function render() {
@@ -19,7 +21,8 @@ function render() {
   else body = panelHTML(state);
   const log = state && state.screen === 'battle'
     ? `<div id="log">${state.log.slice(-3).map((l) => `<div>${l}</div>`).join('')}</div>` : '';
-  stage.innerHTML = topbar(state) + body + log + countsStrip();
+  stage.innerHTML = topbar(state, isMuted()) + body + log + countsStrip()
+    + (showGuide ? guideHTML() : '');
 }
 
 function startRun(keeperId, seed = (Date.now() % 100000) + 7) {
@@ -32,40 +35,66 @@ stage.addEventListener('click', (ev) => {
   if (!el) return;
   const action = el.dataset.action;
   const arg = el.dataset.arg;
-  if (action === 'keeper') startRun(+arg);
+  if (action === 'sound') { toggleMuted(); if (!isMuted()) sfx.click(); render(); return; }
+  if (action === 'guide') { sfx.click(); showGuide = true; render(); return; }
+  if (action === 'guide-close') { sfx.click(); showGuide = false; render(); return; }
+  if (action === 'keeper') { sfx.draft(); startRun(+arg); }
   else if (!state) return;
-  else if (action === 'node') E.enterNode(state, +arg);
-  else if (action === 'target') state.battle.target = +arg;
-  else if (action === 'play') E.playCard(state, +arg);
-  else if (action === 'end-turn') E.endTurn(state);
-  else if (action === 'reward-card') E.takeReward(state, +arg);
-  else if (action === 'reward-skip') E.takeReward(state, null);
-  else if (action === 'event') E.chooseEvent(state, +arg);
-  else if (action === 'rest') E.restChoice(state, arg);
+  else if (action === 'node') { sfx.click(); E.enterNode(state, +arg); }
+  else if (action === 'target') { sfx.click(); state.battle.target = +arg; }
+  else if (action === 'play') { sfx.card(); E.playCard(state, +arg); }
+  else if (action === 'end-turn') {
+    sfx.sting(state.battle ? state.battle.hand.length : 1);
+    E.endTurn(state);
+    if (state.screen === 'victory') sfx.victory();
+    else if (state.screen === 'defeat') sfx.defeat();
+    else if (state.screen === 'reward') sfx.draft();
+  }
+  else if (action === 'reward-card') { sfx.draft(); E.takeReward(state, +arg); }
+  else if (action === 'reward-skip') { sfx.click(); E.takeReward(state, null); }
+  else if (action === 'event') { sfx.click(); E.chooseEvent(state, +arg); }
+  else if (action === 'rest') { sfx.draft(); E.restChoice(state, arg); }
   else if (action === 'buy-card') {
     const item = state.shop.cards[+arg];
     if (item && !item.sold && state.gold >= item.price) {
+      sfx.coin();
       state.gold -= item.price; item.sold = true;
       state.deck.push({ id: item.id, up: false });
     }
   } else if (action === 'buy-relic') {
     const r = state.shop.relic;
     if (r.id !== null && !r.sold && state.gold >= r.price) {
+      sfx.coin();
       state.gold -= r.price; r.sold = true; E.gainRelic(state, r.id);
     }
-  } else if (action === 'leave-shop') E.leaveShop(state);
+  } else if (action === 'leave-shop') { sfx.click(); E.leaveShop(state); }
+  else if (action === 'share') {
+    const input = document.getElementById('share-line');
+    if (input) {
+      input.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(input.value).catch(() => {});
+      el.textContent = 'Copied ✓';
+      return; // keep the end panel as-is; a re-render would undo the label
+    }
+  }
   else if (action === 'restart') { state = null; }
   render();
 });
 document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'g' || ev.key === 'G') { showGuide = !showGuide; render(); return; }
+  if (ev.key === 'Escape' && showGuide) { showGuide = false; render(); return; }
+  if (showGuide) return;
   if (!state) {
     if (['1', '2', '3', '4'].includes(ev.key)) startRun(+ev.key - 1);
     return;
   }
   if (state.screen === 'battle') {
-    if (ev.key === ' ' || ev.key === 'Enter') { E.endTurn(state); render(); }
+    if (ev.key === ' ' || ev.key === 'Enter') {
+      sfx.sting(state.battle ? state.battle.hand.length : 1);
+      E.endTurn(state); render();
+    }
     const n = parseInt(ev.key, 10);
-    if (n >= 1 && n <= 9) { E.playCard(state, n - 1); render(); }
+    if (n >= 1 && n <= 9) { sfx.card(); E.playCard(state, n - 1); render(); }
   }
 });
 
@@ -111,6 +140,9 @@ function stageReward() {
   s.deck.push(...['Saffron Storm', 'Royal Patience', 'Venom Court',
     'Queen\'s Patience', 'Royal Patience', 'Sting Decree', 'Honey Decree',
     'Regal Rhythm'].map((n) => ({ id: cardByName(n).id, up: false })));
+  // Ledger totals for ten floors of sting-first play, so the reward
+  // shot's score and grade pace read off a real mid-run position.
+  s.stats = { battles: 9, foesDown: 14, stings: 87, stingDamage: 612, cardsPlayed: 96 };
   s.screen = 'reward';
   s.reward = { gold: 74, choices: ['The Last Queen', 'Sting of Empire', 'Royal Execution', 'Crown Eternal']
     .map((n) => cardByName(n).id), relic: 60, node: null };
