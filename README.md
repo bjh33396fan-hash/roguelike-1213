@@ -4,129 +4,102 @@
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/bjh33396fan-hash/roguelike-1213/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 [![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/bjh33396fan-hash/roguelike-1213/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 
+**The sting rule:** at the end of your turn, every card left in your hand
+stings a foe before it is discarded — playing everything is often wrong.
+Holding five cards is a free attack; holding six with a sharpened sting
+is a finisher. Later held cards sting harder (**swarm chain**: links
+4–5 +1, 6–7 +2, 8+ +3), so a fuller hand beats the sum of its cards.
+The banner prices the hold before you commit, and the rule is drawn:
+every held card launches a gold flight path, a bee diving along it
+behind the cast to the burst star on the foe it will sting. Every turn
+is one decision: spend the hand, or hold it and let the bees work.
+
 **4 keepers · 240 cards · 12 curse cards · 96 foes · 12 elite mutations ·
 12 bosses · 120 relics · 72 events · 24 potions · 24 trophies ·
-12 dawn gifts · 11 statuses · 15 floors · 3 acts**
+12 dawn gifts · 11 statuses · 15 floors · 3 acts** — every count is
+computed from the data tables at runtime, never typed twice.
 
-You keep the last great hive. Wasps, hornets, mites, ants, spiders and one
-Exterminator are coming up the honeycomb for the queen's stores, and your
-only weapon is a deck of cards — and the bees themselves.
+You keep the last great hive. Wasps, hornets, mites, ants, spiders and
+one Exterminator are coming up the honeycomb for the queen's stores;
+your only weapon is a deck of cards — and the bees themselves.
 
-**The sting rule:** at the end of your turn, every card left in your hand
-stings a foe before it is discarded. Playing everything is often wrong.
-Holding a full hand of five is a free attack; holding six with a sharpened
-sting is a finisher. Draft draw, retain and sting cards, and decide every
-turn: spend the hand, or hold it and let the bees do the work. The sting
-escalates as a **swarm chain**: the later held cards sting harder
-(links 4–5 +1, 6–7 +2, 8+ +3), so a 5-card hold deals sting×5 + 2
-chain damage and a 6-card hold +4 — the banner prices the chain
-before you commit, and a fuller hand is worth more than the sum of
-its cards. Every frame is cast-first: keeper, foes and boss stand
-large with air around them, and the map sidebar and draft panel
-print only what reads at a glance — prices, events, roster, ledger
-— no log box or microprint over anyone's face. The top bar carries
-the name big — comb badge and two-tone wordmark — with hp, gold and
-deck, floor and HEAT, the potion belt and relic shelf beside it,
-each fact printed once, where it is used. Cards read the same way:
-one keyword chip, a short sting tag, and the name, art and effect
-set large — nothing on the face repeats the banner, and no plate on
-the face is covered by another: the type plate sits clear in the
-art window's corner, opposite the big number, and every hand card's
-name owns two whole lines clear of its sting tag. The bottom bar
-fits its frame the same way: energy orb, draw and discard piles and
-END TURN all whole, hand cards flexing to the room left, END TURN
-printing the sting total only. Nameplates read at the same size:
-foe name, hp bar, damage forecast, mutation and status plates stand
-big under the boots, keeper's name and role plate with them. The map
-board reads route-first: walked and reachable edges draw bold, cold
-edges fade to a dotted hint, floor and act tags set big.
+## The climb
 
-- Four keepers, four playstyles, each with 45 signature cards and a role
-  plate printed where they stand: Mabel BALANCED VEIL (sting 3), Bram
-  IRON SMOKE (+8 block every battle, sting 2), Wren FULL HANDS (draws 6
-  a turn, sting 2), Saffron ROYAL STING (sting 5, fragile crown).
-- 240 cards in four keeper sets plus a neutral apiary set; every card shows
-  what it deals if held instead of played.
-- 96 foes across 3 acts with always-shown intents (attack, shield, buff,
-  venom, weaken), 20 elites and 12 bosses ending with the Exterminator.
-  Every boss fights in three phases: crossing 2/3 hp arms +1 strength,
-  crossing 1/3 enrages (+2 strength, +10 block) — and the phase plate
-  forecasts whether your held hand's sting crosses a threshold before
-  you commit to holding it. Every elite wears one of 12 named
-  mutations (armored, thorny, venomous, enraged, vampiric, swift,
-  regenerating, veiled, greedy, cracked, swarming, colossal),
-  badged on its map node before you choose the route and printed
-  under its feet in battle — an elite is a known variant fight,
-  not a bigger normal.
-- A branching honeycomb map of 15 floors: battles, elites, events, rests,
-  shops and treasure, bosses on floors 5, 10 and 15. The mite market's
-  price tags are quoted on the map beside the next market floor — cards,
-  relic, potions, and the paid card snip that thins your deck once per
-  market, dearer every time you use it. Rest nodes are the wax forge:
-  heal, sharpen your sting, or forge any one card you choose (+3 to
-  its numbers, gold ⚒ frame forever) — the map quotes the next forge
-  floor and how much of your deck is already forged.
-- 120 relics and 72 events, all functional; seeded runs, no network,
-  plain static files. Every screen plays without a mouse: digits pick
-  the badged hand cards, gifts, draft picks, map nodes and panel
-  choices, Q/E cycle the target, Z/X/C drink the belt, Space ends the
-  turn — and a gamepad drives a gold focus ring with the d-pad or
-  stick, A to confirm, B to back out, shoulders to cycle targets,
-  Start to end the turn. Mouse, keys and pad share one dispatch.
-- 24 potions on a 3-slot belt worn in the top bar: heal, armour,
-  energy, draw, sharper sting, swarm blasts and statuses, drunk
-  mid-battle free of energy. Battles drop them (elites and bosses
-  always), the mite market sells two, and the belt starts with two
-  bottles and one empty slot.
-- HIVE HEAT 1–10 difficulty ladder: ten named cumulative curses
-  (foes +8% hp, +1 atk, leaner stores, scarred veil, hungry elites,
-  thin honey, pricey combs, angry court, cold smoke, the
-  Exterminator's season), picked on the title screen, worn in the
-  top bar and on the map, worth +400 score a level.
-- 12 curse cards price the greedy event choices: unplayable, they
-  never sting a foe — held at end of turn each bites the keeper
-  instead (hp, venom, weak, gold, block, draw, energy, a wasp mark),
-  exactly as its dark face prints. The mite market's snip lifts one
-  out; the banner counts only the cards that will really sting.
-- 24 trophies hang over every climb, each a real threshold over the
-  run ledger — stings landed, foes down, relics held, heat endured,
-  grade earned, the Exterminator stung down. Earned/total counts live
-  in the strip under every frame, the latest are named on the reward
-  ledger, the full shelf with conditions sits in the field guide, and
-  the end panel settles them by name beside the share line.
-- Every run opens at the hive gate with three of 12 dawn gifts dealt
-  face-up — keep one, lose two: a random relic, +1 sting, two starter
-  cards snipped, twin forge, a rare card, gold with a curse riding
-  along, wax armour, pollen satchel, thorn crown and more. The kept
-  gift rides the map sidebar all climb, so the first decision stays
-  readable at floor 15.
-- 11 statuses stand as plates under keeper and foe alike — icon, name
-  and stacks big enough to read (exact rules in the guide wall): block,
-  vulnerable, weak and venom on both
-  sides; strength, dexterity, thorns and sting surge as the keeper's
-  engine; marked, pollen fog and chained left behind by held curses.
-- The deck is inspectable, not just counted: the top bar's ▤ DECK button
-  (key D) deals the whole deck face-up — copies grouped, forged frames
-  and curses marked — over its cost curve and type / rarity ledger,
-  and the reward build panel prints that ledger beside the draft.
-- The climb autosaves after every action:
-  deck, map, battle, ledger and the seeded rng's exact position in
-  one checksummed save. Close the tab mid-battle and the title
-  screen's ▶ CONTINUE plate — keeper, floor, hp, heat, deck and
-  score read off the save itself — resumes exactly there. Victory,
-  defeat or ✕ erase clears it; a corrupted save is refused whole.
-- Every keeper, foe and boss is hand-built SVG modelling — tapered
-  suits with stitching and badges, faces under side-hung veils, jointed
-  legs, veined wings and faceted compound eyes — and no text or effect
-  ever covers a character: sting arcs and bursts render behind the
-  cast, damage and status sit under each foe's feet.
-- The stage is alive: sting arcs flow toward their foe with ghost bees
-  trailing each dive, impact rings pulse behind struck foes, keeper
-  and foes breathe and sway, hand cards deal in, reward cards fan up,
-  and the YOU node, sting banner and heat pill pulse — transform and
-  opacity only, never crossing a character, and stilled wholesale
-  under prefers-reduced-motion.
+- **Four keepers, four playstyles**, 45 signature cards each, role plate
+  printed where they stand: Mabel BALANCED VEIL (sting 3), Bram IRON
+  SMOKE (+8 block every battle, sting 2), Wren FULL HANDS (draws 6,
+  sting 2), Saffron ROYAL STING (sting 5, fragile crown). 240 cards in
+  four keeper sets plus a neutral apiary set; every card prints what it
+  deals if held instead of played.
+- **96 foes, intents always shown** (attack, shield, buff, venom,
+  weaken), 20 elites and 12 bosses ending with the Exterminator. Bosses
+  fight in three phases (+1 strength at 2/3 hp, enrage at 1/3) and the
+  phase plate forecasts whether your held sting crosses a threshold.
+  Elites wear one of 12 named mutations, badged on the map node before
+  you choose the route.
+- **15-floor branching honeycomb map**: battles, elites, events, rests,
+  shops, treasure; bosses on floors 5, 10, 15. The map quotes the mite
+  market's real price tags (cards, relic, potions, paid card removal,
+  dearer each use) and the wax forge at rest nodes (heal, sharpen
+  sting, or forge one chosen card +3, gold frame forever).
+- **Every run opens with a choice**: three of 12 dawn gifts dealt
+  face-up, keep one, lose two — relic, +1 sting, cards snipped, twin
+  forge, gold with a curse riding along. The kept gift rides the map
+  sidebar all climb.
+- **Greed is priced in the deck**: 12 curse cards ride along with rich
+  event choices — unplayable, never stinging, each biting the keeper
+  if held. The market's snip lifts one out.
+- **120 relics, 72 events, 24 potions** on a 3-slot top-bar belt, drunk
+  mid-battle free of energy; battles drop them, elites and bosses
+  always. Held relics wear the top bar as medallions — icon, effect
+  colour, exact value — beside a ✦ n/120 count pill. **11 statuses** stand as plates under keeper and foe alike,
+  so the built engine (strength, dexterity, thorns, sting surge) reads
+  as clearly as poison ticking.
+- **HIVE HEAT 1–10**: ten named cumulative curses picked on the title
+  screen, worn in the top bar and map ladder, +400 score a level.
+  **24 trophies**, real thresholds over the run ledger, count live in
+  every frame's strip and settle by name beside the S–D grade and
+  share line.
+- **Inspectable and resumable**: ▤ DECK (key D) deals the whole deck
+  face-up over its cost curve and type/rarity ledger, printed beside
+  every draft. The climb autosaves after every action — deck, map,
+  battle and the seeded rng's exact position in one checksummed save —
+  and ▶ CONTINUE resumes mid-battle exactly. Seeded runs, no network.
+- **No mouse needed**: digits pick badged cards, gifts, draft picks,
+  map nodes and panel choices; Q/E cycle target, Z/X/C drink the belt,
+  Space ends the turn; a gamepad drives a gold focus ring. Mouse, keys
+  and pad share one dispatch. A WebAudio synth answers every action,
+  mutable from the top bar.
 
-Run it: `node serve.ts`, then open http://localhost:8080. Hand the entry in
-with `node main.ts` (Node 22); `MAKEFUN_OUTPUT_DIR` stands in for `/output`
-outside the grader.
+## The frames
+
+Cast-first at dusk: plum-dark sky, low amber sun, comb glowing behind
+keeper, foes and boss standing large and whole on their feet —
+boots and legs clear above the nameplate and hp bands, every face
+clear between its one-row intent plate and hp bar, forecast damage giant
+inside the red burst at each foe's shoulder, sting total giant on its
+banner, gold flight paths fanning behind the cast. The map reads
+route-first (walked and reachable edges bold, cold edges dotted;
+rooms sized to their rows so no two ever overlap) with
+prices, events and roster in a deep plum-amber sidebar, one fact
+per line at judge size, nothing repeated from the frame around it;
+the draft
+stands in the same dusk, the keeper who cleared the gate large in a
+gold comb arch over the build ledger, a story line naming what fell;
+every draft card's giant number stands whole in its art window,
+sting tag and type plate stacked clear of the digits. No functional
+label sets under 12px, so the small print survives judge size.
+Every character is hand-built SVG — veils, stitching, jointed legs,
+veined wings, compound eyes — and no text or effect ever covers one:
+arcs and bursts render behind the cast, damage and status sit under
+the feet. The stage moves (flowing arcs, ghost bees, breathing cast,
+dealing cards), transform and opacity only, stilled wholesale under
+prefers-reduced-motion.
+
+The source reads the same way: each file's ROLE line and section
+comments describe what the code does now — the sting rule, the cast,
+the bands that keep text off characters — in the present tense.
+
+Run it: `node serve.ts`, then open http://localhost:8080. Hand the entry
+in with `node main.ts` (Node 22); `MAKEFUN_OUTPUT_DIR` stands in for
+`/output` outside the grader.

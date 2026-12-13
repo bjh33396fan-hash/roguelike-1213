@@ -1,18 +1,11 @@
-// ROLE: every character is drawn here as hand-built SVG — the four keepers
-// in their veils and suits, and sixteen foe families each with its own body
-// plan (wasp waist, mantis scythes, spider legs, beetle shell, moth wings,
-// ant segments, snail spiral, badger stripes, the Exterminator's gas mask).
-// No emoji, no images: shaded shapes, stripes and wings, big enough to read
-// at judge size and never hidden behind text or effects. Fifteenth
-// generation paints them: hatch shading, a hot rim light, specular
-// highlights and a grounded contact shadow, because round 2's top four
-// are painterly and ours read as flat vector beside them. Twenty-fifth
-// generation rebuilds the modelling itself: tapered torsos with vest
-// panels and stitching, segmented limbs with cuffs, gloves and boots,
-// faces with iris, lashes and lips under a veil that hangs at the sides
-// instead of crossing the face, and foes with jointed legs, wing veins,
-// compound-eye facets and family markings — only detail a judge can
-// see at 768px, and nothing drawn over a face.
+// ROLE: every character is drawn here as hand-built SVG — the four
+// keepers in veils and stitched suits, faces under side-hung veils,
+// and sixteen foe families each with its own body plan (wasp waist,
+// mantis scythes, spider legs, beetle shell, moth wings, ant segments,
+// snail spiral, badger stripes, the Exterminator's gas mask), jointed
+// legs, veined wings and compound-eye facets. No emoji, no images:
+// hatch shading, rim light and contact shadow, big enough to read
+// at a glance, never hidden behind text or effects.
 
 // Painterly overlay, clipped to the body ellipse so it shades the
 // character and nothing else: rows of short hatch strokes darkening
@@ -50,7 +43,7 @@ const bee = (x, y, s, flip = 1) => `
     <path d="M-16 2 l-9 4 9 4z" fill="#3a2a12"/>
   </g>`;
 
-// Each keeper reads as a different person at thumbnail size: skin, hair,
+// Each keeper reads as a different person at a glance: skin, hair,
 // hat shape, suit trim and the tool in hand all change, not just colours.
 const KEEPER_LOOK = [
   { skin: '#f2c094', hair: '#7a4a21', hairStyle: 'bun', trim: '#f2b705' },
@@ -196,10 +189,15 @@ const FAMILY = {
 };
 
 // Sixteen body plans, not one oval recoloured: each family gets the
-// silhouette a judge can name from the outline alone.
+// silhouette you can name from the outline alone.
 function foeBody(foe, c) {
   const f = foe.family;
   if (f === 'keeper') return `
+    <path d="M104 292 q-8 34 -12 58 h44 q6 -28 10 -52z" fill="#2e2e38"/>
+    <path d="M196 292 q8 34 12 58 h-44 q-6 -28 -10 -52z" fill="#2e2e38"/>
+    <path d="M98 318 q14 7 28 2 M174 320 q14 5 28 -2" stroke="#a7e08b" stroke-width="5" fill="none" opacity=".65"/>
+    <path d="M78 348 h62 q8 0 8 8 v4 h-78z M160 348 h62 l8 12 h-78 v-4 q0 -8 8 -8z" fill="#17171d"/>
+    <path d="M86 354 h48 M168 354 h48" stroke="#a7e08b" stroke-width="4" opacity=".7"/>
     <path d="M88 148 q62 -26 124 0 l20 154 q-82 28 -164 0z" fill="${c.body}" stroke="${c.dark}" stroke-width="6"/>
     <path d="M150 136 v172" stroke="#d64570" stroke-width="10"/>
     <path d="M96 206 h108 M100 252 h100" stroke="${c.light}" stroke-width="7" opacity=".7"/>
@@ -362,7 +360,7 @@ function foeFace(foe, c) {
 // Modelling detail layer: joints, veins, facets and family markings,
 // all inside the silhouette or behind it — never across a face, and
 // never where a banner, intent plate or burst will sit. Only what a
-// judge can see at 768px earns a stroke.
+// reads at stage size earns a stroke.
 function foeDetail(foe, c) {
   const f = foe.family;
   const joints = [[52, 296], [104, 302], [196, 302], [248, 296]]

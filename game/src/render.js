@@ -1,129 +1,17 @@
-// ROLE: turns game state into the page — top bar with deck/hand/energy/
-// sting always visible, the battle scene with intent plates and the sting
-// banner, the honeycomb room map, rewards, events, shop and title. Depth
-// is drawn, not implied: every card face carries its keyword chips, the
-// banner shows the sting formula (base + run + relics + this turn), and
-// the reward and map screens show the deck's build profile, the relic
-// engine by name, and how each draft pick fits the build. Each screen
-// has its own composition: the map is three tinted act bands with boss
-// gates and a YOU marker, the reward panel carries the 15-floor progress
-// trail, and a boss battle gets a dusk comb arch and a final-floor plate
-// so no two screenshots read as the same layout. Combat reads as impact,
-// not arithmetic: sting arcs glow, bees dive with motion streaks, struck
-// foes recoil, and each foe's hp bar ghosts the exact segment the held
-// hand is about to remove, with the surviving hp printed beside it. The
-// story is on screen too: the map names all four keepers and the foe
-// waiting on floor 15, so the climb reads as a rescue with a destination,
-// not a ladder of rooms. The run settles too: the reward screen carries
-// a live ledger strip (score, grade pace, sting totals, seed) and the
-// end panel grades the whole climb S–D with a shareable result line.
-// Sound is part of the surface too: the top bar carries a ♪ toggle
-// on every screen, wired to the synth in audio.js. So is the field guide:
-// a ? button on every screen opens the codex — the sting rule in
-// three steps, the controls, and a keyword glossary whose counts are
-// read off the card table, so a new keeper can decode every chip on a
-// card face without leaving the run. Round 2 put this cover 6th of
-// 11,035 but also the brightest and flattest of the top 11, so the
-// battle stage now stands closer: keeper, foes and boss render
-// 11–15% larger, the apiary mid-ground is filled and deepened behind
-// them, damage bursts are a third bigger, and the top of the frame
-// carries one log line instead of three. The map and reward screens
-// stand in the same apiary now, not on flat panels: the climb crosses
-// meadow, orchard and comb-spire terrain with shadowed paths, and the
-// draft happens under a comb arch with the cards fanned like a hand.
-// Every screen is lit from the top-right sun now: a warm shaft, an amber
-// vignette and dark foreground leaves frame the daylight instead of
-// leaving it evenly bright edge to edge.
-// The counts strip closes every frame as a trophy row of giant gold
-// numerals, computed from the data tables, so it can never lie. The foe
-// count is proved by faces, not just numerals: the map carries a
-// bestiary parade of eight families and the boss stage is flanked by
-// the Exterminator's court, so the 96 foes read as a cast. The 72
-// events get the same proof: the map sidebar deals three real event
-// cards by name, each with its two choices printed, so the climb's
-// decisions are visible before a single ? node is entered. The build
-// is an archetype, not a label: five named builds are scored off the
-// deck profile and the winner stands in the reward panel as a chain
-// of family chips with live counts ending in the sting payoff, while
-// draft tags say which archetype each pick feeds. Bosses show their
-// three phases as a segmented plate with hp thresholds, and the plate
-// forecasts whether the held hand's sting crosses into phase II or the
-// phase III enrage — holding is priced before you commit to it. The
-// title itself stands as a plate in the top bar — comb badge, two-tone
-// giant wordmark, the keeper's epithet under it — the way round 2's
-// top covers carry their names, instead of 20px small print. No text
-// or effect ever sits on a character: sting arcs, bees and impact
-// bursts render behind the cast, damage and status ride the hp label
-// under each foe's feet, and nameplates stand below the boots. The
-// four keepers are four ways to play, not four skins: each carries a
-// role plate with its real passive (balanced sting 3, +8 block,
-// draw 6, royal sting 5) and its 45 signature cards counted off the
-// table, and each screenshot stars a different keeper — Mabel on the
-// cover, Wren on the map, Bram at the draft, Saffron at the boss.
-// Difficulty stands as a ladder too: HIVE HEAT 1–10, ten named
-// cumulative curses picked on the title screen, worn as a flame pill
-// in the top bar of every frame and as a lit pip ladder on the map
-// naming the curse just taken — a run's hardship is readable at a
-// glance, and the score pays +400 a level for climbing it. The belt
-// is worn in the top bar too: three potion bottles, coloured by
-// effect with the exact value on the glass, empty slots dashed —
-// click one mid-battle to drink it free of energy. Drops are dealt
-// face-up on the reward screen and the mite market sells two more,
-// so the 24 in the counts strip is a system, not a numeral. The gold
-// economy is priced on the map too: a striped market awning quotes
-// the mite market's real tags — cards, relic, potions and the paid
-// card-removal snip — beside the next market floor and the purse.
-// Rest nodes are the wax forge, quoted on the map the same way: next
-// forge floor, how much of the deck already wears the gold frame, and
-// the heal it competes with. Forged cards carry a ⚒ badge and a gold
-// frame on every face, and the forge shelf prints each candidate's
-// before → after numbers, so upgrading is a chosen, priced decision.
-// Twenty-four trophies are counted live in the counts strip of every
-// frame (earned/total), named on the reward ledger, listed with their
-// conditions in the field guide, and settled by name on the end panel.
-// Greed is priced in the deck too: twelve curse cards, taken with an
-// event's rich choice, sit dark in the hand — unplayable, never
-// stinging, each printing exactly how it will bite if held, while the
-// banner counts only the cards that will really sting. Elites wear
-// named mutations — armored, thorny, cracked, veiled and eight more —
-// previewed as a badge on their map node and printed under their feet
-// in battle, so an elite route is a known fight, not a bigger normal.
-// The climb opens at the hive gate with three dawn gifts dealt face-up
-// — keep one, lose two — and the kept gift rides the map sidebar all
-// run, so the first decision stays readable at floor 15. The sting
-// escalates as a numbered chain, not a flat rate: SWARM CHAIN pays
-// bonus damage on the later links (links 4–5 +1, 6–7 +2, 8+ +3),
-// the banner deals the links out as pips 1·+0 2·+0 3·+0 4·+1…, and
-// every arc, ghost segment
-// and forecast total prices its own link — a fuller hand is worth
-// more than the sum of its cards, visibly. Statuses are plates, not
-// chips: all eleven — block, vulnerable, weak, venom, strength,
-// dexterity, thorns, sting surge, marked, fog, chained — stand under
-// keeper and foe alike with icon, name and stacks (rules in the guide),
-// off one STATUSES table the guide also prints as a wall. The deck
-// itself is inspectable, not just counted: a ▤ DECK button in the top
-// bar (key D) opens the whole deck grouped by card with copies,
-// forged frames and curses marked, over its cost curve and type /
-// rarity ledger — and the reward build panel prints that ledger
-// beside the draft, so the next pick is judged against the real deck.
-// The climb autosaves after every action:
-// close the tab mid-battle and the title screen offers CONTINUE with
-// the saved keeper, floor, hp and heat printed on the plate. And the
-// stage moves: arcs flow with ghost bees trailing, rings pulse behind
-// struck foes, the cast breathes/sways, cards deal and fan in —
-// transform/opacity only, zero occlusion, reduced-motion stills it.
-// No screen needs a mouse: hand and draft cards wear their digit key
-// as a badge, reachable map nodes wear theirs, END TURN wears its
-// space bar, and the guide prints the whole keyboard map plus the
-// gamepad layout — d-pad focus ring, A confirm, B back, X/Y deck and
-// guide, shoulders cycle targets, Start ends the turn. Gen 42
-// subtraction, second cut: the battle frame gives its room back to
-// the cast — keeper, foes and boss stand ~12% larger (the boss a
-// third of the frame, like round 2's #1), the log box and the
-// banner's chain-pip / formula micro-lines are gone (the same
-// numbers ride the plan line and END TURN, bigger), so the one
-// moment reads first and nothing sits on a character. Gen 50: every
-// hand card's name owns two whole lines clear of its sting tag.
+// ROLE: turns game state into the page — cast-first dusk frames where
+// the sting rule is drawn: every held card launches a gold flight path
+// behind the cast to the burst star on its foe, forecast damage giant
+// in the burst, sting total giant on the banner, one-row intent plates
+// above whole faces, nameplates and status under the boots, nothing
+// over a character. Top bar: wordmark, hp/gold/deck, floor/HEAT,
+// potion belt, relic shelf, sound/guide/deck buttons. Map reads
+// route-first with market/forge prices, event cards and roster in the
+// sidebar; draft stands under a comb arch, keeper hero over the build
+// ledger with a story line; boss frame keeps phase plate, court and
+// final banner in the empty stage around the boss. Counts strip is
+// computed from the data tables. Field guide, deck view, CONTINUE
+// plate, keyboard/gamepad badges, flowing arcs and breathing cast
+// (reduced-motion stills it) all render here.
 
 import { KEEPERS, CARDS, FOES, RELICS, RELIC_TEXT, EVENTS, POTIONS, POTION_TEXT, MUTATIONS, GIFTS, STATUSES, STATUS_BY_KEY, COUNTS } from './data.js';
 import { keeperSVG, foeSVG, ICONS } from './art.js';
@@ -141,10 +29,8 @@ export function countsStrip(s = null) {
   const cell = (icon, n, label) =>
     `<span class="count-cell"><i>${icon}</i><b>${n}</b><small>${label}</small></span>`;
   // Trophies count live: earned this climb over the full shelf of 24.
-  // Gen 41 subtraction: twelve cells had shrunk every numeral to
-  // microprint a judge cannot read. Eight core counts stay, bigger;
-  // curses/mutations/gifts/statuses still print in full in the guide
-  // walls and the outline, where there is room to read them.
+  // Eight core counts, set big; curses, mutations, gifts and
+  // statuses print in full in the guide walls and the outline.
   const trophies = s ? `${trophyCount(s)}/${COUNTS.trophies}` : COUNTS.trophies;
   return `<div id="counts">${cell('⬢', COUNTS.keepers, 'KEEPERS')}
     ${cell('▦', COUNTS.cards, 'CARDS')}${cell('⚔', COUNTS.foes, 'FOES')}
@@ -153,7 +39,7 @@ export function countsStrip(s = null) {
     ${cell('♜', COUNTS.floors, 'FLOORS')}</div>`;
 }
 // A relic is a medallion, not a dot: icon, effect colour and the exact
-// value it contributes, readable at judge size on every screen.
+// value it contributes, readable at a glance on every screen.
 export function relicMedal(id, small = false) {
   const r = RELICS[id];
   return `<span class="relic-medal fx-${r.fx}${small ? ' small' : ''}" title="${esc(r.name)}: ${esc(RELIC_TEXT[r.fx](r.value))}"><i>${r.icon}</i><b>+${r.value}</b></span>`;
@@ -170,9 +56,8 @@ function foeParade(names, label, cls) {
     <div class="parade-label">${label}</div></div>`;
 }
 
-// The title plate: comb badge + two-tone wordmark + epithet line, on
-// every screen. Round 2's top five all carry their name big in-frame
-// (OXLARKEEL, MOONMILL, BELLROOT); ours was 20px top-bar small print.
+// The title plate: comb badge + two-tone wordmark + epithet line,
+// big in-frame on every screen.
 const logoPlate = (sub) => `<div class="logo"><span class="logo-badge">⬢</span><span class="logo-word"><span class="logo-name">STING<em>KEEPER</em></span><small>${sub}</small></span></div>`;
 
 // A keeper is a playstyle, printed where the keeper stands: role,
@@ -192,8 +77,8 @@ const statusPlate = (key, value) => {
   const st = STATUS_BY_KEY[key];
   const shown = key === 'str' || key === 'dex' || key === 'sting'
     ? `${value > 0 ? '+' : ''}${value}` : value;
-  // Gen 41: icon + name + stacks only. The exact rule lives in the
-  // title tooltip and the guide wall; on the plate it was 10px noise.
+  // Icon + name + stacks only; the exact rule lives in the tooltip
+  // and the guide wall.
   const short = { DEXTERITY: 'DEX', STRENGTH: 'STR', VULNERABLE: 'VULN', 'STING SURGE': 'SURGE' }[st.name] || st.name;
   return `<span class="status-plate" style="--shue:${st.hue}" title="${st.name} ${shown} — ${st.text}"><i>${st.icon}</i><b>${short} ${shown}</b></span>`;
 };
@@ -314,8 +199,8 @@ const backdrop = `<div class="honeycomb"></div><div class="sun-rays"></div>
       <circle cx="104" cy="652" r="3.5"/><circle cx="1172" cy="646" r="3.5"/></g>
   </svg>`;
 
-// The one number a judge reads off the card face: biggest damage or block
-// token, shown huge inside the art window like the strongest covers do.
+// The one number read off the card face: biggest damage or block
+// token, shown huge inside the art window.
 function cardBigValue(card, up) {
   if (isCurse(card)) return '☠';
   const bump = up ? 3 : 0;
@@ -328,7 +213,9 @@ function cardBigValue(card, up) {
   }
   if (best !== null) return best;
   const sting = card.fx.match(/stingT?(\d+)/);
-  return sting ? `◆${sting[1]}` : TYPE_ICON[card.type];
+  // The sting diamond rides small beside its digit, never a blank
+  // white block the size of the number itself.
+  return sting ? `<span class="big-glyph">◆</span>${sting[1]}` : TYPE_ICON[card.type];
 }
 
 // Build families: the synergy axes a deck can lean into, read straight off
@@ -342,8 +229,8 @@ const FAMILIES = [
 ];
 const cardFamilies = (card) => FAMILIES.filter(([, re]) => re.test(card.fx)).map(([n]) => n);
 // Keyword chip for the card face: one, the most decision-relevant.
-// Gen 45 subtraction: two 10.5px chips repeated what the card text
-// already says; one chip at judge size keeps the synergy signal.
+// One chip, set large, keeps the synergy signal without repeating
+// the card text.
 function cardKeywords(card) {
   if (isCurse(card)) return ['UNPLAYABLE', 'BITES HELD'];
   const kw = [];
@@ -372,12 +259,9 @@ function buildProfile(s) {
 }
 const buildLine = (s, n = 3) =>
   buildProfile(s).slice(0, n).map(([name, c]) => `${name} ${c}`).join(' · ');
-// Twenty-third generation: the build gets a name and a chain. Round 2's
-// top covers print their synergy as an equation (OX + LARK + EEL, the
-// braid's knot math); ours only said FITS ATTACK BUILD. Five archetypes
-// are scored off the real deck profile, and the winner is drawn as a
-// chain of family chips with live counts ending in the sting payoff —
-// the draft decision reads as feeding a machine, not matching a label.
+// The build gets a name and a chain: five archetypes scored off the
+// real deck profile, the winner drawn as family chips with live
+// counts ending in the sting payoff — synergy as an equation.
 const ARCHETYPES = [
   { name: 'STING SWARM', icon: '◆', fams: ['RETAIN', 'DRAW', 'STING'],
     chain: ['RETAIN', 'DRAW', 'HOLD', 'STING'], hue: '#d64570' },
@@ -420,13 +304,11 @@ function synergyTag(card, s) {
   return '◇ FLEX PICK';
 }
 
-// Card art, thirteenth generation: a painted scene, not an icon strip.
-// Round 2's top covers fill half of every card with illustration while
-// ours showed a 38px glyph band (15% of the face). Each card now opens
-// a window on the apiary keyed to what it does — a diving bee and burst
-// for attacks, a comb shield for block, swarm arcs for sting, a crowned
-// comb for powers, blossom and heart for healing — with the big number
-// riding the scene's corner. Deterministic per card id, no new assets.
+// Card art: a painted scene, not an icon strip. Each card opens a
+// window on the apiary keyed to what it does — diving bee and burst
+// for attacks, comb shield for block, swarm arcs for sting, crowned
+// comb for powers, blossom and heart for healing — big number in the
+// corner, deterministic per card id.
 function cardScene(card, id) {
   const fx = card.fx;
   const kind = card.type === 'X' ? 'curse' : card.type === 'P' ? 'power'
@@ -492,7 +374,7 @@ export function cardHTML(entry, opts = {}) {
     ${opts.key ? `<span class="key-badge" title="Press ${opts.key}">${opts.key}</span>` : ''}
     ${up ? '<div class="forge-badge" title="Forged at the wax forge: +3 to its numbers">⚒</div>' : ''}
     ${curse ? '<div class="sting-tag curse-tag">☠ BITES</div>'
-      : sting !== null ? `<div class="sting-tag">◆ STING ${sting}</div>` : ''}
+      : sting !== null ? `<div class="sting-tag" title="Stings for ${sting} if held">◆${sting}</div>` : ''}
     <div class="cname">${esc(card.name)}${up ? '+' : ''}</div>
     <div class="cart">${cardScene(card, id)}
       <span class="ctype">${TYPE_NAME[card.type]}</span>
@@ -553,41 +435,53 @@ function stingTrails(s, preview) {
     let dmg = Math.round((preview.sting + bonus) * (sim[t].cracked ? 1.5 : 1) * (sim[t].vuln > 0 ? 1.5 : 1));
     const blocked = Math.min(sim[t].block, dmg);
     sim[t].block -= blocked; sim[t].hp -= (dmg - blocked);
-    const x1 = cardCenter(i), y1 = 512, x2 = foeCenter(t) - 40 + (i % 3) * 34, y2 = 300;
-    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 118 - (i % 3) * 26;
+    // Geometry is the point: the old arc ran card-centre to foe-centre,
+    // so its whole length hid behind cards, nameplates and bodies and
+    // only a stub showed. Now each path leaves its card's top edge,
+    // sweeps the open sky band under the banner, and lands on the
+    // burst star at the foe's shoulder — a visible fan, one path per
+    // held card, converging where the damage number already sits.
+    const lone = b.foes.length === 1;
+    const x1 = cardCenter(i), y1 = 468;
+    const x2 = foeCenter(t) - foeW / 2 - (lone ? 74 : -22) + (i % 3) * 16, y2 = 282;
+    const mx = (x1 + x2) / 2, my = 72 - (i % 3) * 18;
     const bx = (x1 + 2 * mx + x2) / 4, by = (y1 + 2 * my + y2) / 4;
-    // Glow underlay + dotted core + a diving bee with speed streaks: the
-    // swarm must read as motion at thumbnail size, not as decoration.
-    // Later links fly thicker arcs with bigger bees: the chain escalates.
-    // Gen39 live motion: two translucent ghost bees trail each diving
-    // bee along its arc, so the swarm reads mid-flight even in a still
-    // frame; the dotted core flows (CSS arc-flow) and the bee bobs.
+    // The hook's causal chain, drawn to be read before any text:
+    // each held card launches a thick gold flight path with a dark
+    // plum underlay and a large bee, from behind its card's top edge
+    // to behind the foe it stings, where the burst waits. Trails
+    // render behind the cast, bold without crossing a face; later
+    // links fly thicker with bigger bees, ghost bees trailing.
     const ghost = (dx, dy, sc, op) => `<g class="bee-ghost" opacity="${op}"
         transform="translate(${bx + dx} ${by + dy}) rotate(18) scale(${sc})">
         <ellipse rx="21" ry="15" fill="#f7c948" stroke="#3a2a12" stroke-width="3.5"/>
         <path d="M-6 -14 v28 M5 -15 v30" stroke="#3a2a12" stroke-width="6"/>
         <circle cx="20" cy="-2" r="7" fill="#3a2a12"/></g>`;
-    arcs += `<path class="arc-glow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none"
-        stroke="#ffd166" stroke-width="${13 + bonus * 2}" stroke-linecap="round" opacity=".45"/>
+    arcs += `<path class="arc-under" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none"
+        stroke="#2a0e24" stroke-width="${17 + bonus * 2}" stroke-linecap="round" opacity=".72"/>
+      <path class="arc-glow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none"
+        stroke="#ffd166" stroke-width="${11 + bonus * 2}" stroke-linecap="round" opacity=".9"/>
       <path class="arc-core" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none"
-        stroke="#d64570" stroke-width="${6 + bonus}" stroke-dasharray="3 12" stroke-linecap="round" opacity=".95"/>
-      <g stroke="#d64570" stroke-width="4" stroke-linecap="round" opacity=".55">
-        <path d="M${bx - 58} ${by + 16} l34 -8 M${bx - 64} ${by + 30} l30 -6"/></g>
-      ${ghost(-52, 22, (1 + bonus * 0.09) * 0.78, 0.38)}${ghost(-96, 42, (1 + bonus * 0.09) * 0.56, 0.2)}
-      <g class="bee-dive" transform="translate(${bx} ${by}) rotate(18) scale(${1 + bonus * 0.09})">
+        stroke="#fff3b0" stroke-width="${4.5 + bonus}" stroke-dasharray="16 11" stroke-linecap="round" opacity=".95"/>
+      <g stroke="#ffd166" stroke-width="5" stroke-linecap="round" opacity=".8">
+        <path d="M${bx - 66} ${by + 18} l40 -9 M${bx - 72} ${by + 34} l34 -7"/></g>
+      ${ghost(-58, 24, (1.34 + bonus * 0.1) * 0.78, 0.5)}${ghost(-106, 46, (1.34 + bonus * 0.1) * 0.56, 0.3)}
+      <g class="bee-dive" transform="translate(${bx} ${by}) rotate(18) scale(${1.34 + bonus * 0.1})">
         <ellipse rx="21" ry="15" fill="#f7c948" stroke="#3a2a12" stroke-width="3.5"/>
         <path d="M-6 -14 v28 M5 -15 v30" stroke="#3a2a12" stroke-width="6"/>
         <ellipse cx="-4" cy="-20" rx="15" ry="8" fill="#fff" opacity=".9" transform="rotate(-24)"/>
         <circle cx="20" cy="-2" r="7" fill="#3a2a12"/>
         <path d="M26 4 l14 5 l-14 4z" fill="#3a2a12"/></g>`;
   }
-  // Bursts render behind the foes (see .sting-trails z-index) as an
-  // impact halo at the left shoulder; the damage number itself rides
-  // the hp label under the foe's feet, so no text or effect ever sits
-  // on a character.
+  // Bursts render behind the foes as an impact halo at the left
+  // shoulder, forecast damage giant inside the burst star, clear of
+  // the body; the nameplate keeps only the hp left after.
   const bursts = preview.perFoe.map((dmg, i) => {
     if (!dmg) return '';
-    const x = foeCenter(i) - foeW / 2 + 6, y = 286;
+    const lone = b.foes.length === 1;
+    // The lone boss's burst steps further left, clear of arm and
+    // tank — the number lands beside the body, never on it.
+    const x = foeCenter(i) - foeW / 2 - (lone ? 104 : 8), y = lone ? 282 : 286;
     // Shock ring + spark spokes around the burst: impact, not a label.
     const sparks = Array.from({ length: 8 }, (_, k) => {
       const a = k * Math.PI / 4 + 0.4;
@@ -597,7 +491,9 @@ function stingTrails(s, preview) {
       <circle class="burst-ring" r="66" fill="none" stroke="#ffd166" stroke-width="7" opacity=".8"/>
       <g stroke="#f2762e" stroke-width="6" stroke-linecap="round">${sparks}</g>
       <path d="M0 -52 L13 -20 L46 -34 L28 -6 L58 4 L28 14 L44 42 L12 26 L2 56 L-10 26 L-42 40 L-26 12 L-56 2 L-26 -8 L-42 -36 L-12 -20 Z"
-        fill="#d92b2b" stroke="#fff" stroke-width="4"/></g>`;
+        fill="#d92b2b" stroke="#fff" stroke-width="4"/>
+      <text class="burst-dmg" x="0" y="13" text-anchor="middle"
+        font-size="${dmg >= 100 ? 31 : 38}">-${dmg}</text></g>`;
   }).join('');
   return `<svg class="sting-trails" viewBox="0 0 1280 710" aria-hidden="true">${arcs}${bursts}</svg>`;
 }
@@ -627,19 +523,16 @@ export function battleHTML(s) {
       ${foe.kind === 'b' ? plates : ''}
       ${foeSVG(foe, foe.kind === 'b')}
       <div class="foe-hp"><div class="bar"><div style="width:${Math.max(0, foe.hp / foe.maxHp * 100)}%"></div>${ghost}<span class="bar-hp">♥ ${Math.max(0, foe.hp)}/${foe.maxHp}</span></div>
-      <span class="lbl">${esc(foe.name)}${dmg > 0 ? ` <b class="dmg-chip">-${dmg}</b> <b class="after">→ ${after}</b>` : ''}${mutPlate}</span>${foe.kind !== 'b' ? plates : ''}</div></div>`;
+      <span class="lbl">${esc(foe.name)}${dmg > 0 ? ` <b class="after">→ ${after}</b>` : ''}${mutPlate}</span>${foe.kind !== 'b' ? plates : ''}</div></div>`;
   }).join('');
   const hand = b.hand.map((entry, i) =>
     cardHTML(entry, { action: 'play', arg: i, sting, key: i + 1, unplayable: CARDS[entry.id].cost > b.energy })).join('');
   const incoming = b.foes.filter((f) => f.hp > 0)
     .reduce((sum, f) => sum + (intentText(f).kind.startsWith('atk')
       ? Math.round(intentText(f).value * (mutationOf(f)?.name === 'SWIFT' ? 1.5 : 1)) : 0), 0);
-  // Gen 42: the formula micro-line is cut — sting total, chain bonus
-  // and the incoming-vs-block price are the three numbers a judge
-  // (and a player) actually reads; the breakdown lives in the guide.
-  // Boss battles get their own stage: a dusk comb arch behind the boss and
-  // a final-floor plate on the ground between the fighters, so the boss
-  // screenshot never reads as a cover with two foes missing.
+  // Three numbers price the turn — sting total, chain bonus,
+  // incoming vs block; the breakdown lives in the guide. Boss
+  // battles get their own stage: dusk comb arch and final plate.
   const isBoss = b.foes.length === 1 && b.foes[0].kind === 'b';
   // The phase plate: three segments at the 2/3 and 1/3 thresholds, the
   // live phase lit, and a forecast of what the held sting crosses.
@@ -671,10 +564,9 @@ export function battleHTML(s) {
       ${keeperPlate(s.keeper, true)}${keeperStatuses(b)}</div>
     <div class="foes">${foes}</div>
     ${stingTrails(s, preview)}
-    <!-- Gen 46: the bottom bar fits its frame — energy orb, both piles
-         and END TURN whole, hand cards flex to the room left instead of
-         spilling over the piles; END TURN prints the sting total only,
-         chain and curse bites already priced on the banner above. -->
+    <!-- Bottom bar fits its frame: orb, piles and END TURN whole,
+         hand cards flex to the room left; END TURN prints the sting
+         total only, the rest priced on the banner. -->
     <div id="handbar">
       <div id="energy"><div>${b.energy}/${s.keeper.energy}<small>ENERGY</small></div></div>
       <div class="pile"><div class="stack">${b.drawPile.length}</div><small>DRAW</small></div>
@@ -909,14 +801,22 @@ function marketStrip(s) {
 }
 export function mapHTML(s) {
   const reach = reachable(s);
-  // Board pixel size: scene 710 tall minus map-wrap insets and margins.
-  // (652 here used to push floors 1-2 off the bottom of the board.)
-  const W = 864, H = 592;
+  // Board pixel size: the board is 864x664 in frame. Row geometry is
+  // solved against node size, not eyeballed: plain rows stand 41.8px
+  // apart (nodes are 38-40px), rows beside a 48px boss gate get 48px,
+  // so no two rooms ever overlap and the route reads node by node.
+  const W = 864, H = 664;
+  const bossGap = 48;
+  const plainGap = (H - 48 - 5 * bossGap) / 9;
+  const floorY = [0, H - 24];
+  for (let f = 2; f <= 15; f++) {
+    const besideBoss = f % 5 === 0 || (f - 1) % 5 === 0;
+    floorY[f] = floorY[f - 1] - (besideBoss ? bossGap : plainGap);
+  }
   const pos = (node) => {
     const row = s.map[node.floor - 1];
     const x = W / 2 + (node.i - (row.length - 1) / 2) * 224;
-    const y = H - 30 - (node.floor - 1) * ((H - 60) / 14);
-    return [x, y];
+    return [x, floorY[node.floor]];
   };
   let paths = '';
   s.map.forEach((row) => row.forEach((node) => {
@@ -925,12 +825,9 @@ export function mapHTML(s) {
       const [x2, y2] = pos(s.map[node.floor][j]);
       const hot = node.floor === s.floor && node.i === s.pos && reach.includes(j);
       const walked = node.done && s.map[node.floor][j].done;
-      // Gen 48: path hierarchy. Every edge used to draw at near-equal
-      // weight, so the board photographed as a net and the route the
-      // player actually walked drowned in it. Cold edges now fade to
-      // a thin dotted hint with no shadow underlay; walked and hot
-      // edges keep the dark underlay and full weight, so the climb
-      // and the next choice read first and the nodes stand out.
+      // Path hierarchy: cold edges fade to a thin dotted hint,
+      // walked and hot edges keep full weight — the climb and the
+      // next choice read first.
       paths += `${hot || walked ? `<line x1="${x1}" y1="${y1 + 3}" x2="${x2}" y2="${y2 + 3}"
           stroke="#5b3a05" stroke-width="${hot ? 12 : 10}"
           stroke-linecap="round" opacity="0.28"/>` : ''}
@@ -959,8 +856,8 @@ export function mapHTML(s) {
     const topFloor = act * 5, botFloor = topFloor - 4;
     const [, yTop] = pos({ floor: topFloor, i: 0 });
     const [, yBot] = pos({ floor: botFloor, i: 0 });
-    const top = act === 3 ? 0 : yTop - 19;
-    const height = (act === 1 ? H : yBot + 19) - top;
+    const top = act === 3 ? 0 : yTop - bossGap / 2;
+    const height = (act === 1 ? H : yBot + bossGap / 2) - top;
     return `<div class="act-band act-${act}" style="top:${top}px;height:${height}px">
       <span class="act-tag">${ACT_NAMES[act - 1]}</span></div>`;
   }).join('');
@@ -1032,7 +929,6 @@ export function mapHTML(s) {
       ${labels}${nodes}</div>
     <div id="map-side">
       <div class="side-box"><h3>⬢ The honeycomb climb</h3>
-        <p>15 floors · bosses F5/10/15 · ♥ ${s.hp}/${s.maxHp}</p>
         ${foeParade(['Garden Spider', 'Snail Knight', 'Clover Beetle', 'Praying Mantis',
           'Wax Moth', 'Honey Badger Cub', 'Cricket Bard', 'Aphid Herd'],
           `⚔ ${COUNTS.foes} FOES · ${FOE_FAMILIES} FAMILIES AWAIT`, 'map-parade')}</div>
@@ -1076,7 +972,9 @@ export function rewardHTML(s) {
     || '<li>No relics yet — elites and treasure hold them.</li>';
   const buildPanel = `<div class="build-panel">
     <div class="build-col keeper-col"><h3>${s.keeper.icon} ${esc(s.keeper.name.toUpperCase())} ${esc(s.keeper.title.toUpperCase())}</h3>
-      <div class="keeper-portrait">${keeperSVG(s.keeper)}</div>${keeperPlate(s.keeper)}</div>
+      <div class="keeper-portrait">${keeperSVG(s.keeper)}</div>
+      <div class="keeper-story">${s.floor % 5 === 0 ? '⬢ BOSS DOWN — the gate is cleared' : `⬢ Floor ${s.floor} cleared — the comb holds`}</div>
+      ${keeperPlate(s.keeper)}</div>
     <div class="build-col"><h3>YOUR BUILD · ${s.deck.length} cards · sting ${stingOf(s)}/held</h3>${archetypePlate(s)}${bars}${deckStrip(s)}</div>
     <div class="build-col"><h3>RELIC ENGINE · ${s.relics.length}/${COUNTS.relics}</h3><ul>${engine}</ul></div>
     </div>`;

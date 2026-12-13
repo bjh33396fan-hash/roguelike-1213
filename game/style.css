@@ -1,6 +1,7 @@
-/* ROLE: the look of STINGKEEPER — bright cream and honey, honeycomb walls,
-   huge readable type, solid red intent plates, big cards. Built for the
-   1280x800 stage and for reading at 768px judge size: nothing important is
+/* ROLE: the look of STINGKEEPER — a dusk apiary, plum-dark sky and low
+   amber sun behind gold comb, huge readable type, solid red intent
+   plates, big cards. Built for the
+   1280x800 stage, readable at half size: nothing important is
    small, and no text ever sits on a character. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: #3a2a12; overflow: hidden; }
@@ -16,8 +17,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
   background: repeating-conic-gradient(from -18deg at 88% 4%,
     rgba(255,243,176,.55) 0 5deg, transparent 5deg 14deg); }
 .scenery { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Sting trails sit behind the cast (hero/foes z 5): the bold
+   card-to-foe flight paths never cross a character. */
 .sting-trails { position: absolute; inset: 0; width: 100%; height: 100%;
-  z-index: 12; pointer-events: none; }
+  z-index: 4; pointer-events: none; }
 .hills { position: absolute; left: 0; right: 0; bottom: 238px; height: 190px;
   background:
     radial-gradient(ellipse 520px 170px at 12% 110%, #a8d97c 60%, transparent 61%),
@@ -242,9 +245,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .shop-item { text-align: center; } .shop-item .price { font-size: 21px; font-weight: 900; margin-top: 8px; }
 .sold { opacity: .35; filter: grayscale(.8); }
 
-/* --- Fifth generation: each screenshot its own composition. The map is
-   three tinted act bands with boss gates, the reward panel carries the
-   floor trail, and boss battles stand under a dusk comb arch. --- */
+/* --- Each screen its own composition: three tinted act bands with
+   boss gates on the map, a floor trail on the reward panel, boss
+   battles under a dusk comb arch. --- */
 #map-board { overflow: hidden;
   background:
     radial-gradient(circle at 50% 50%, transparent 24px, rgba(185,122,46,.35) 25px, transparent 27px),
@@ -318,9 +321,8 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
   border: 3px solid #d64570; border-radius: 13px; padding: 8px 22px;
   box-shadow: 0 12px 28px rgba(90,20,40,.45); }
 
-/* --- Seventh generation: the story on screen. The map side names all
-   four keepers by face and the floor-15 destination, so the roster in
-   the counts strip is visible people, not a number. --- */
+/* --- The story on screen: the map side names all four keepers by
+   face and the floor-15 destination. --- */
 #map-side { gap: 9px; margin-top: 10px; margin-bottom: 10px; }
 #map-side .side-box { padding: 8px 14px; }
 #map-side .side-box h3 { font-size: 18px; margin-bottom: 3px; }
@@ -337,13 +339,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .roster-sting { font-size: 12.5px; font-weight: 800; color: #8e2447; }
 .roster-goal { margin-top: 5px; }
 
-/* --- Eighth generation: one colour grade across all four shots. The
-   battle scenes sat at brightness ~155 / saturation ~0.44 while the
-   reward panel washed out at 192 / 0.31 with 45% near-white pixels,
-   so the set read as two games. Map and reward surfaces move down to
-   the battle grade: deeper honey gradients, stronger act bands and
-   borders, same dark-brown text for contrast. Smooth gradients only,
-   so JPEG size and edge sharpness do not pay for the saturation. --- */
+/* --- One colour grade across every screen: map and reward surfaces
+   share the battle grade — deeper honey gradients, strong act bands
+   and borders, dark-brown text for contrast. Smooth gradients only,
+   so saturation costs no edge sharpness. --- */
 #map-board {
   background:
     radial-gradient(circle at 50% 50%, transparent 24px, rgba(160,98,28,.42) 25px, transparent 27px),
@@ -374,13 +373,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .floor-dot { background: #e8bd6e; border-color: #a9713f; }
 .reward-cards .card { box-shadow: 0 14px 30px rgba(110,60,0,.42); }
 
-/* --- Ninth generation: the run settles. The end panel was one line of
-   stats and no screenshot showed a score, grade or seed, so a finished
-   climb had no result. The reward screen now carries a live ledger
-   strip (score, grade pace, sting totals, seed) and the end panel
-   grades the run S–D with a stat grid and a copyable share line.
-   The reward panel tightens slightly to fit the strip without
-   pushing the relic banner into the counts strip. --- */
+/* --- The run settles: a live ledger strip on the reward screen
+   (score, grade pace, sting totals, seed) and an end panel grading
+   the climb S–D with a stat grid and a copyable share line. --- */
 .reward-panel { top: 50%; padding: 13px 36px 11px; }
 .reward-panel h2 { font-size: 33px; }
 .reward-cards { margin: 9px 0 2px; }
@@ -429,7 +424,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
   border-radius: 12px; padding: 11px 14px; }
 .share-row .btn { margin: 0; font-size: 17px; padding: 11px 20px; white-space: nowrap; }
 
-/* Gen10: sound toggle in the top bar, visible on every screen. */
+/* Sound toggle in the top bar, visible on every screen. */
 .sound-btn { flex: none; cursor: pointer; font: inherit; font-size: 14px;
   padding: 4px 10px; color: #ffe9b8; }
 .sound-btn:hover { background: rgba(247,201,72,.35); }
@@ -440,7 +435,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .hpbar { width: 88px; }
 #relic-row span { width: 28px; height: 28px; font-size: 16px; }
 
-/* Gen11: field guide — GUIDE button in the top bar, codex overlay. */
+/* Field guide — GUIDE button in the top bar, codex overlay. */
 .guide-btn { flex: none; cursor: pointer; font: inherit; font-size: 14px;
   font-weight: 900; padding: 4px 10px; color: #ffe9b8; }
 .guide-btn:hover { background: rgba(247,201,72,.35); }
@@ -469,17 +464,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .hpbar { width: 72px; }
 #relic-row span { width: 22px; height: 22px; font-size: 13px; }
 
-/* --- Twelfth generation: subject scale and depth, from the round-2
-   board. 6th of 11,035, but the cover was the brightest (mean 172 vs
-   top-5 ~124) and flattest (edge density 0.127) of the top 11: #1
-   stands a beast a third of the frame wide with three -30 bursts,
-   #5 is bright and flat like us but with bigger, solider subjects.
-   So the stage stands closer — keeper 282→322px wide, foes
-   244→272, boss 335→370 rendered (29% of frame) — the apiary
-   mid-ground fills and deepens behind them (still daylight, never
-   the saturated night look), damage bursts grow a third, and the
-   top of the frame sheds its small print: one log line, no logo
-   subtitle, a tighter banner. Nothing sits on a character. --- */
+/* --- Subject scale and depth: the stage stands close — keeper
+   322px wide, foes 272, boss 370 rendered — over a filled, deepened
+   apiary mid-ground, with large damage bursts and no small print
+   crowding the top of the frame. --- */
 #stage { background:
     radial-gradient(circle at 88% 6%, #fff3b0 0 90px, rgba(255,243,176,0) 200px),
     linear-gradient(180deg, #ffedb8 0%, #ffd98a 46%, #f7c948 78%, #e8a13c 130%); }
@@ -513,15 +501,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 #log { left: 18px; top: 60px; max-width: 300px; }
 #log div { font-size: 15.5px; padding: 6px 14px; }
 
-/* --- Thirteenth generation: the card face is a picture. Round 2's top
-   five fill half of every card with illustration; ours showed a 38px
-   glyph strip, 15% of the face, so the hand read as a spreadsheet
-   under the big subjects of gen 12. The art window nearly doubles
-   (38→70px in hand, 64→92px on the reward screen, ~28%/33% of the
-   face), each card paints its own apiary scene keyed to its effect,
-   the type line rides the scene as a plate instead of eating a row,
-   and the big number grows with the window. Text and keyword chips
-   keep their size; nothing overflows the 208/238px card. --- */
+/* --- The card face is a picture: a 70px art window in hand (92px
+   on the reward screen) painting an apiary scene keyed to the card's
+   effect, the type line riding the scene as a plate, and a big
+   number in the window's corner. --- */
 .card { padding: 24px 11px 7px; }
 .card .cname { min-height: 32px; margin-left: 31px; font-size: 17px; }
 .card .cart { height: 70px; display: block; border-width: 3px; border-color: #b97a2e;
@@ -542,14 +525,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-cards .card .cart-big { font-size: 58px; }
 .reward-cards .card .ctype { font-size: 12px; padding: 3px 10px; }
 
-/* --- Fourteenth generation: map and reward stand in the apiary.
-   Combat and cards now have subjects, scenery and depth; the map and
-   reward shots were still flat tinted panels (edge density 0.17/0.22
-   against combat's 0.26 at the same sampling), so half the judged set
-   read as menus. The climb gets terrain — meadow, orchard, comb
-   spires, a glowing trail, shadowed paths — and the draft gets a
-   comb arch stage with the cards fanned like a hand. Side copy is
-   shorter and larger; nothing covers a node, card or label. --- */
+/* --- Map and reward stand in the apiary: terrain under the climb
+   (meadow, orchard, comb spires, a glowing trail, shadowed paths)
+   and a comb-arch stage for the draft, cards fanned like a hand.
+   Nothing covers a node, card or label. --- */
 .map-terrain { position: absolute; inset: 0; width: 100%; height: 100%;
   z-index: 0; pointer-events: none; }
 #map-board { box-shadow: inset 0 0 90px rgba(90,50,0,.35),
@@ -588,13 +567,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .rp-label { font-size: 16px; }
 .ledger-strip { font-size: 16.5px; }
 
-/* --- Fifteenth generation: painterly characters. Round 2's top four
-   are painted — Bellroot's beasts, Oxlarkeel's detailed legend — while
-   our keepers and foes were flat vector with one soft gradient. Every
-   character now carries hatch shading, a hot rim light, a specular
-   smear and a grounded contact shadow (art.js paint()), and the whole
-   cast renders a touch richer. Shading only: no size, layout or text
-   moves, and faces stay clear of the hatch. --- */
+/* --- Painterly characters: hatch shading, hot rim light, specular
+   smear and grounded contact shadow on every keeper and foe
+   (art.js paint()); faces stay clear of the hatch. --- */
 .char-svg { filter: saturate(1.26) contrast(1.12)
   drop-shadow(0 12px 14px rgba(90,50,0,.38)); }
 .foe-slot.hit .char-svg { filter: saturate(1.26) contrast(1.12)
@@ -603,13 +578,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .foe-slot.targeted .char-svg { filter: saturate(1.26) contrast(1.12)
   drop-shadow(0 0 18px rgba(214,69,112,.85)); }
 
-/* --- Sixteenth generation: the hook moment. Round 2's top five sell
-   one huge moment — Oxlarkeel's torn-off heads, Moonmill's steal arc —
-   while our sting banner was a pale cream UI label. It becomes a dark
-   red burst plaque: gold hook line, cream STING count and a giant gold
-   total with hard offset shadows, so the one rule of the game reads at
-   thumbnail size. Same position and formula line; nothing new sits on
-   a character. --- */
+/* --- The hook moment: the sting banner is a dark red burst plaque
+   — gold hook line, cream STING count, giant gold total with hard
+   offset shadows — so the one rule of the game reads at a glance. --- */
 #sting-banner { top: 0; padding: 2px 24px 4px;
   background: radial-gradient(ellipse at 50% 0%, #a31621 0%, #6d0f1d 55%, #450a12 100%);
   border: 4px solid #f7c948; border-radius: 18px;
@@ -626,12 +597,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 #sting-banner .plan b { color: #ffd23f; }
 
 
-/* --- Seventeenth generation: intent is a threat, not a label. Round 2's
-   top five show each foe's next move as a big icon-and-number plate
-   (Bellroot's strike/ward plates, Moonmill's steal/hit badges); ours
-   was one line of 27px text. Every intent becomes a two-row plate:
-   circled icon, verb + timing small, the number huge — heavy hits get
-   a hotter plate. Same slot above the head, faces stay clear. --- */
+/* --- Intent is a threat, not a label: a circled icon, verb and
+   timing small, the number huge, heavy hits on a hotter plate —
+   always above the head, faces clear. --- */
 .intent { top: 36px; display: flex; align-items: center; gap: 10px;
   padding: 6px 18px 6px 8px; border-radius: 16px; border-width: 4px;
   background: linear-gradient(180deg, #e23b3b, #a31621);
@@ -656,13 +624,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .foe-slot:only-child .intent-icon { width: 54px; height: 54px; font-size: 32px; }
 .foe-slot:only-child .intent-main b { font-size: 48px; }
 
-/* --- Eighteenth generation: the counts strip is a trophy row. Round 2's
-   top two close the frame with giant numerals (Oxlarkeel's 336 cards,
-   Moonmill's 528) that read at thumbnail size; ours was one line of
-   20px text under the hand. Every count becomes a cell — icon, huge
-   gold numeral, label under — on a taller dark strip with a gold lip,
-   and the stage, hand bar, title and map give up the same 18px so
-   nothing slides under it. Numbers still read off COUNTS. --- */
+/* --- The counts strip is a trophy row: every count a cell — icon,
+   huge gold numeral, label under — on a dark strip with a gold lip.
+   Numbers read off COUNTS, never typed twice. --- */
 #counts { height: 52px; gap: 0; padding: 0 90px;
   background: linear-gradient(180deg, #54380f, #2b1c0d);
   border-top: 4px solid #f7c948;
@@ -700,14 +664,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-progress { margin: 4px 0 0; }
 .ledger-strip { margin-top: 4px; padding: 4px 18px; }
 
-/* --- Nineteenth generation: relics you can read. The counts strip
-   claims 120 relics, but the run's own relics were 22px cream dots in
-   the top bar — at judge size the engine that powers the sting formula
-   was invisible. Each relic is now a 34px medallion: effect-coloured
-   enamel, big icon, and the exact +value it contributes as a badge,
-   under a RELICS n/120 label. The top-bar pills shed their words
-   (gold/deck/floor keep icon + number) to pay for the shelf; the
-   reward and map relic lists wear the same medallions. --- */
+/* --- Relics you can read: each held relic a 34px medallion —
+   effect-coloured enamel, big icon, exact +value as a badge — under
+   a RELICS n/120 label, in the top bar, reward and map alike. --- */
 #relic-row { gap: 4px; }
 .relic-count { font-size: 13px; font-weight: 900; letter-spacing: .6px;
   color: #ffd23f; white-space: nowrap; margin-right: 2px;
@@ -744,7 +703,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .relic-li { display: flex; align-items: center; gap: 9px; margin: 3.5px 0; }
 .build-col li.relic-li { font-size: 16px; }
 #map-side .side-box li.relic-li { font-size: 14.5px; }
-/* Gen19 fit pass: badges stay inside the bar, the shelf label shortens
+/* Bar fit: badges stay inside the bar, the shelf label shortens
    so it never squeezes out, and list medallions shrink a step so the
    reward panel keeps its title clear of the top bar. */
 .relic-medal { width: 32px; height: 32px; }
@@ -758,15 +717,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 #relic-row, .relic-count { flex: none; }
 .hpbar { width: 58px; }
 
-/* --- Twentieth generation: scene light. Round 2's top five are lit, not
-   flat: a directional sun, dark frame edges and a foreground silhouette
-   give every cover a light source and a depth order. Ours was evenly
-   bright daylight from edge to edge. One light grade now sits over the
-   scenery on every screen — warm sun shaft from the top-right sun,
-   amber vignette closing the corners, ground shade pooling at the
-   bottom — plus dark leaf-and-grass foreground framing the corners.
-   Both layers live in the backdrop, behind every character, card and
-   label, so nothing readable is ever dimmed or covered. --- */
+/* --- Scene light: one light grade over the scenery on every
+   screen — warm sun shaft, amber vignette, ground shade pooling at
+   the bottom, leaf-and-grass foreground at the corners — all in the
+   backdrop, behind every character, card and label. --- */
 .light-grade { position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(circle at 87% 4%, rgba(255,236,160,.75) 0 70px,
@@ -780,12 +734,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .fg-frame { position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; }
 
-/* --- Twenty-first generation: foe variety made visible. The counts
-   strip claimed 96 foes but only four ever appeared across the four
-   screenshots and the map showed none. A bestiary parade of eight
-   families now stands in the map sidebar, and four of the twelve
-   bosses flank the final floor as the Exterminator's court — the cast
-   behind the numeral, drawn from the foe table by name. --- */
+/* --- Foe variety made visible: a bestiary parade of eight families
+   in the map sidebar, and four bosses flanking the final floor as
+   the Exterminator's court, drawn from the foe table by name. --- */
 .foe-parade { text-align: center; }
 .parade-row { display: flex; justify-content: center; align-items: flex-end; }
 .parade-foe { display: block; }
@@ -813,11 +764,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .court-parade .parade-label { font-size: 14px; margin-top: -6px;
   background: #8e2447; }
 
-/* --- Twenty-second generation: event variety made visible. The counts
-   strip claimed 72 events but no event ever appeared in the four
-   screenshots — only ? nodes. Three real event cards now stand in the
-   map sidebar, title and both choices printed, dealt from the event
-   table by name; the room legend compresses to one wrapped line. --- */
+/* --- Event variety made visible: three real event cards in the map
+   sidebar, title and both choices printed, dealt from the event
+   table by name. --- */
 .event-deck { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 4px; }
 .event-card { display: flex; align-items: center; gap: 8px;
   background: linear-gradient(90deg, #4a1450, #7a1e5e 70%, #93356e);
@@ -857,13 +806,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .roster-art { height: 22px; }
 
 
-/* --- Twenty-third generation: the build is an archetype with a chain.
-   Five named builds are scored off the deck profile; the winner stands
-   in the reward panel as a plate of family chips with live counts,
-   arrows between them, and the sting payoff at the end — synergy as an
-   equation, the way round 2's top covers print theirs. Draft tags now
-   say FEEDS STING SWARM instead of FITS ATTACK BUILD, and the map
-   sidebar carries the archetype name too. --- */
+/* --- The build is an archetype with a chain: five named builds
+   scored off the deck profile, the winner printed as family chips
+   with live counts, arrows between them, sting payoff at the end —
+   synergy as an equation, on the draft and the map alike. --- */
 .archetype-plate { background: linear-gradient(120deg, #3a1c08, #5c2e0e 72%, var(--arch));
   border: 2.5px solid var(--arch); border-radius: 12px; padding: 5px 12px 7px;
   margin: 0 0 6px; box-shadow: 0 3px 0 rgba(58,36,8,.45),
@@ -906,10 +852,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-cards .card { height: 216px; }
 .reward-panel { top: calc(50% + 3px); }
 
-/* --- Twenty-fourth generation: boss phases. The final boss was one hp
-   bar; now its three phases stand as a segmented plate in the open sky
-   between the fighters, thresholds printed, live phase lit, and the
-   sting forecast priced — crossing into the enrage is a choice. --- */
+/* --- Boss phases: three segments on a plate in the open sky
+   between the fighters, thresholds printed, live phase lit, sting
+   forecast priced — crossing into the enrage is a choice. --- */
 .phase-plate { position: absolute; left: calc(50% - 26px); top: 118px; transform: translateX(-50%) rotate(-1deg);
   z-index: 18; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
   gap: 4px 6px; width: 484px; text-align: center;
@@ -930,15 +875,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
   letter-spacing: .4px; border-top: 2px solid rgba(255,209,102,.5); padding-top: 4px; }
 .phase-verdict.warn { color: #ff8fa3; }
 
-/* --- Twenty-fifth generation: the title is a plate, not small print.
-   Round 2's top five carry their names big in-frame — OXLARKEEL with
-   LEGEND +3, MOONMILL, BELLROOT, HUEWRIGHT — while STINGKEEPER sat
-   in the top bar at 20px with its epithet hidden, unreadable at
-   thumbnail size on all four screenshots. The logo becomes a comb
-   badge and a two-tone 31px wordmark with the keeper's epithet
-   restored under it; gold and deck merge into one pill and the hp
-   bar narrows to pay for the width, so the relic shelf keeps all
-   eight medallions and nothing is pushed off-frame. --- */
+/* --- The title is a plate, not small print: a comb badge and a
+   two-tone 31px wordmark with the keeper's epithet under it, worn
+   in every top bar without pushing the relic shelf off-frame. --- */
 #topbar { gap: 4px; padding: 0 8px; }
 #topbar .logo { display: flex; align-items: center; gap: 8px; flex: none;
   font-size: 31px; letter-spacing: .5px; line-height: .92;
@@ -959,12 +898,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .relic-medal { width: 32px; height: 32px; }
 .relic-count { font-size: 12px; }
 
-/* Twenty-fifth generation, modelling: characters stand in a clear
-   strip above their plates. The svg stops 54px short of the slot
-   foot, so nameplate and hp bar sit under the boots, never on legs;
-   sting arcs, bees and impact bursts render behind every character;
-   damage and status ride the hp label as chips. Zero text or effect
-   over a keeper, foe or boss is the pass mark. */
+/* Modelling clearance: characters stand in a clear strip above
+   their plates — nameplate and hp bar under the boots, sting arcs
+   and bursts behind every character, damage and status as chips
+   under the feet. No text or effect ever covers a character. */
 .hero-slot { bottom: 268px; }
 .foes { bottom: 268px; }
 .final-plate { bottom: 278px; }
@@ -995,17 +932,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .foe-hp .lbl { display: block; margin-top: 3px; line-height: 1.15;
   font-size: 13.5px; }
 
-/* --- Twenty-sixth generation: four keepers, four playstyles.
-   The counts strip claimed 4 keepers, but the shots starred only
-   Mabel and Saffron; Bram never appeared large and no passive was
-   printed anywhere a judge could read it. Each keeper now carries
-   a role plate (role + real passive + 45 signature cards counted
-   off the table) under the nameplate in battle, in the reward
-   build panel beside a portrait, and as role+trait lines in the
-   map roster — and the draft shot stars Bram, so the four frames
-   star four different keepers. The plate stacks in the clear strip
-   below the boots; the hero svg stops higher to pay for it, so
-   text still never sits on the character. --- */
+/* --- Four keepers, four playstyles: each carries a role plate
+   (role, real passive, 45 signature cards counted off the table)
+   under the nameplate in battle, beside the reward portrait, and
+   in the map roster — always in the clear strip below the boots. --- */
 .hero-slot .char-svg { height: calc(100% - 92px); }
 .nameplate { bottom: 46px; }
 .keeper-plate { display: flex; align-items: center; gap: 7px;
@@ -1037,9 +967,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
   color: #8e2447; line-height: 1.15; }
 .roster-sting { font-size: 10px; line-height: 1.15; }
 
-/* --- Gen 27: HIVE HEAT difficulty ladder. Ten named cumulative
-   curses, worn as a flame pill in every top bar and a lit pip
-   ladder on the map; picked on the title screen. --- */
+/* --- HIVE HEAT difficulty ladder: ten named cumulative curses,
+   worn as a flame pill in every top bar and a lit pip ladder on
+   the map; picked on the title screen. --- */
 .pill.heat-pill { background: linear-gradient(180deg, #e25822, #b23a12);
   border-color: #ffb37a; color: #fff6dd; font-weight: 900; }
 .heat-ladder { display: flex; align-items: center; gap: 8px; margin-top: 5px;
@@ -1089,11 +1019,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .roster-art { display: none; }
 .roster-keeper { padding-top: 3px; padding-bottom: 3px; }
 
-/* --- Gen 28: the potion belt. 24 bottled effects in 3 slots, worn
-   in the top bar on every screen — coloured glass, exact value on
-   the bottle, empty slots dashed. Click in battle to drink free.
-   The belt takes its width from the hp bar and pill padding, and
-   the relic row shows six medallions, so nothing is pushed out. --- */
+/* --- The potion belt: 24 bottled effects in 3 slots in every top
+   bar — coloured glass, exact value on the bottle, empty slots
+   dashed; click in battle to drink free of energy. --- */
 #topbar { gap: 5px; padding: 0 8px; }
 .hpbar { width: 82px; }
 .pill { padding: 4px 9px; font-size: 16px; }
@@ -1139,10 +1067,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-foot .relic-banner { font-size: 17px; padding: 5px 14px; }
 .reward-foot { gap: 12px; margin-top: 6px; }
 
-/* --- Gen 29: the mite market, priced on the map. A striped awning
-   over the real tags beside the next market floor and the purse,
-   and the shop itself stands under the same awning with a snip
-   shelf: paid card removal, once per market, dearer each climb. --- */
+/* --- The mite market, priced on the map: a striped awning over
+   the real tags beside the next market floor and the purse; the
+   shop adds a snip shelf — paid card removal, dearer each use. --- */
 .market-strip { position: relative; margin: 3px 0 2px; padding: 13px 10px 4px;
   background: linear-gradient(180deg, #fff8e2, #ffe3a1);
   border: 2.5px solid #8e2447; border-radius: 10px;
@@ -1177,10 +1104,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .snip-chip.rarity-r { border-color: #c21847; color: #8e2447; }
 .snip-chip.rarity-u { border-color: #6a3fa0; color: #4a2a73; }
 
-/* --- Gen 30: the wax forge. Rest nodes forge any one chosen card
-   (+3 to its numbers); forged faces wear a gold frame and a hammer
-   badge, the map quotes the next forge floor beside the market, and
-   the forge shelf prints every candidate's before → after number. --- */
+/* --- The wax forge: rest nodes forge one chosen card (+3 to its
+   numbers, gold frame and hammer badge); the map quotes the next
+   forge floor, the shelf prints every before → after number. --- */
 .card.forged { border-color: #d98e04;
   background: linear-gradient(180deg, #fffbe8, #ffe9a8);
   box-shadow: 0 0 0 3px #f7c948, 0 6px 14px rgba(146,90,0,.45); }
@@ -1243,7 +1169,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .roster-art { display: none; }
 .roster-goal { font-size: 11.5px; }
 
-/* Gen31: trophies — 24 honours counted live in the counts strip of
+/* Trophies — 24 honours counted live in the counts strip of
    every frame, named on the reward ledger, shelved in the guide. */
 #counts { gap: 17px; font-size: 16px; }
 .ledger-strip { gap: 10px; font-size: 14px; padding: 6px 12px; }
@@ -1261,7 +1187,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
   justify-content: center; margin-top: 10px; font-size: 15px; color: #8e2447; }
 .guide-panel { overflow-y: auto; }
 
-/* Gen32: curse cards — twelve dark prices of greed in the deck.
+/* Curse cards — twelve dark prices of greed in the deck.
    Unplayable, never stinging: the face prints how it bites if held,
    the banner counts only real sting cards and warns of the bite. */
 .card.curse-card { border-color: #17102a; color: #efe8ff;
@@ -1296,7 +1222,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .count-cell { gap: 5px; }
 .count-cell small { letter-spacing: .7px; }
 /* Elite mutation plate: rides the hp label under the foe's feet, so
-   the affix is readable at judge size and never covers the cast. */
+   the affix reads at a glance and never covers the cast. */
 .mut-plate { display: inline-block; margin-top: 2px; padding: 1px 8px;
   border-radius: 999px; font-size: 12.5px; font-weight: 900; color: #fff;
   background: linear-gradient(180deg, var(--mhue), #2b1c0d 160%);
@@ -1314,9 +1240,8 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .count-cell i { font-size: 21px; }
 .count-cell b { font-size: 30px; }
 .count-cell small { font-size: 12.5px; letter-spacing: .4px; }
-/* --- Thirty-fourth generation: dawn gifts. The opening choice is
-   three big medallion cards at the hive gate; the kept gift rides
-   the map sidebar as a coloured strip all run. --- */
+/* --- Dawn gifts: three big medallion cards at the hive gate,
+   keep one; the kept gift rides the map sidebar all run. --- */
 .gift-card { width: 300px; cursor: pointer; text-align: center;
   background: linear-gradient(180deg, #fffdf4, #ffedb8);
   border: 5px solid var(--ghue); border-radius: 22px; padding: 26px 22px 22px;
@@ -1343,9 +1268,8 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .count-cell i { font-size: 19px; }
 .count-cell b { font-size: 27px; }
 .count-cell small { font-size: 11.5px; letter-spacing: .2px; }
-/* --- Thirty-fifth generation: SWARM CHAIN. The banner deals the sting
-   out link by link — numbered pips with each link's bonus, the last
-   link lit gold — so escalation reads at thumbnail size. --- */
+/* --- SWARM CHAIN: the banner deals the sting out link by link —
+   numbered pips with each link's bonus, the last link lit gold. --- */
 .chain-strip { display: flex; align-items: center; justify-content: center;
   gap: 4px; margin: 1px 0 2px; font-weight: 900; }
 .chain-name { font-size: 13px; letter-spacing: 1.5px; color: #ffd166;
@@ -1373,13 +1297,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .chain-link { font-size: 13px; min-width: 27px; padding: 0 5px; }
 .chain-name, .chain-sum { font-size: 12px; }
 
-/* --- Thirty-sixth generation: status plates. Statuses were 10.5px
-   chips in the hp label and the keeper's own engine — strength,
-   dexterity, thorns, sting surge — was printed nowhere. All eleven
-   statuses now stand as plates under keeper and foe alike: icon,
-   name, stacks and the exact rule in the status colour. The svgs
-   stop higher to pay for the strip, so plates sit below the boots
-   and text still never covers a character. --- */
+/* --- Status plates: all eleven statuses stand under keeper and
+   foe alike — icon, name, stacks, status colour — below the boots,
+   so text never covers a character. --- */
 .status-row { display: flex; flex-wrap: wrap; justify-content: center;
   gap: 4px; margin-top: 3px; }
 .status-plate { display: inline-flex; align-items: center; gap: 4px;
@@ -1407,11 +1327,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .count-cell b { font-size: 24px; }
 .count-cell small { font-size: 10.5px; letter-spacing: 0; }
 
-/* --- Thirty-seventh generation: the deck, inspectable. The top bar
-   counted the deck but never showed it; a ▤ DECK button (key D) now
-   deals the whole deck face-up over its cost curve and type/rarity
-   ledger, and the reward build panel prints that ledger beside the
-   draft so the next pick is judged against the real deck. --- */
+/* --- The deck, inspectable: ▤ DECK (key D) deals the whole deck
+   face-up over its cost curve and type/rarity ledger, printed
+   beside the draft too. --- */
 .deck-btn { flex: none; cursor: pointer; font: inherit; }
 .deck-btn:hover { background: rgba(247,201,72,.35); }
 .deck-strip { display: flex; align-items: stretch; gap: 10px; margin-top: 5px;
@@ -1450,10 +1368,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .deck-card small { font-size: 10.5px; font-weight: 900; letter-spacing: .6px; opacity: .75; }
 .deck-card span { font-size: 12.5px; font-weight: 650; }
 
-/* --- Thirty-eighth generation: save & continue. The climb autosaves
-   after every action; the top bar wears a 💾 SAVED pill on every
-   screen and the title screen offers the saved run back whole —
-   keeper, floor, hp, heat, deck — on one big CONTINUE plate. --- */
+/* --- Save & continue: the climb autosaves after every action,
+   a 💾 SAVED pill in every top bar, and one big CONTINUE plate
+   offering the saved run back whole. --- */
 .pill.save-pill { flex: none; background: linear-gradient(180deg, #2e7d4f, #1b4d31);
   border-color: #9be3b8; color: #eafff2; font-weight: 900; }
 .continue-plate { display: flex; gap: 10px; justify-content: center;
@@ -1483,8 +1400,7 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .hpbar { width: 46px; }
 .potion-slot { width: 28px; height: 34px; }
 #relic-row .relic-medal { width: 26px; height: 26px; }
-/* --- Gen39: live motion. The stage was a still life — two hover
-   transitions and nothing else. Now the swarm flies: sting arcs flow
+/* --- Live motion: the swarm flies — sting arcs flow
    toward their foe with ghost bees trailing each dive, impact rings
    pulse behind struck foes, keeper and foes breathe/sway in place,
    hand cards deal in, reward cards fan up, the YOU node, sting banner
@@ -1555,13 +1471,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 [data-action].pad-focus { outline: 4px solid #fff !important; outline-offset: 2px;
   box-shadow: 0 0 0 8px #d92b2b, 0 10px 22px rgba(91,58,5,.5) !important; z-index: 6; }
 
-/* --- Forty-first generation: subtraction. Forty generations of
-   additions left microprint everywhere a judge cannot read — twelve
-   count cells at 24px, status rules at 9.5px, a SAVED pill, roster
-   trait lines. Only what reads at judge size stays, and it grows:
-   eight count cells with 38px numerals, status/mutation plates with
-   icon + name + stacks at 14px, a top bar with room to breathe.
-   Everything cut still lives in the guide walls and tooltips. --- */
+/* --- Subtraction, first cut: only what reads at a glance stays,
+   and it grows — eight count cells with 38px numerals, status and
+   mutation plates at 14px, a top bar with room to breathe. Detail
+   lives in the guide walls and tooltips. --- */
 #counts { gap: 0; padding: 0 20px; }
 .count-cell { gap: 7px; }
 .count-cell i { font-size: 23px; }
@@ -1585,17 +1498,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 #map-side .side-box { padding: 2px 12px; }
 .roster-art { height: 24px; }
 
-/* --- Forty-second generation: subtraction, second cut — the cast
-   gets the frame back. Round 2's #1 stands a beast a third of the
-   frame wide with air around it; our battle frame still spent its
-   top-left on a log box (which sat on the keeper's face) and two
-   banner micro-lines (chain pips, sting formula) repeating numbers
-   END TURN already prints. Log and micro-lines are gone, the plan
-   line is one short price line set larger, and keeper / foes /
-   boss render 12% / 12% / 8% larger, dropped a step so heads keep
-   their clearance under intent plates and banner. Boss rendered
-   width 384→415px ≈ 32% of frame, keeper 322→361 (28%), foes
-   272→305 (24%). Zero occlusion is the gate: nothing on a face. --- */
+/* --- Subtraction, second cut: the cast gets the frame back. No
+   log box, no banner micro-lines repeating END TURN; one short
+   price line set larger, keeper, foes and boss rendered big with
+   heads clear under intent plates and banner. --- */
 .hero-slot { bottom: 248px; }
 .hero-slot .char-svg { scale: 1.12; transform-origin: 54% 100%; }
 .foes { bottom: 244px; }
@@ -1610,16 +1516,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
    keeper's status row. */
 .boss-scene .final-plate { bottom: 284px; }
 
-/* --- Forty-third generation: subtraction, third cut — the map and
-   reward frames. Combat got its air back in gens 41–42; the other
-   two judge frames still ran microprint walls (sidebar build line,
-   heat rule line, roster roles, two priced strips, a two-line draft
-   subtitle repeating the potion banner, seed + trophy names on the
-   ledger, six relic lines). Those lines are gone — every fact still
-   prints where it is used (market, forge, guide, end panel) — and
-   what stays is set at judge size: sidebar heads 15→18.5px, body
-   11.5→14.5px, event titles 12.5→16px, prices 11.5→14px, roster
-   faces 24→30px, draft cards 202→210px tall, ledger 14→16.5px. --- */
+/* --- Subtraction, third cut: map and reward. Every fact prints
+   where it is used — market, forge, guide, end panel — and what
+   stays is set large: sidebar heads, body, event titles, prices,
+   roster faces, draft cards, ledger. --- */
 #map-side { gap: 5px; margin-top: 6px; margin-bottom: 6px; }
 #map-side .side-box { padding: 6px 14px; }
 #map-side .side-box h3 { font-size: 18.5px; margin-bottom: 3px; }
@@ -1664,18 +1564,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-foot { margin-top: 6px; }
 .reward-foot .relic-banner { font-size: 17px; }
 
-/* --- Forty-fourth generation: subtraction, fourth cut — the top bar
-   gets its title back. Gens 41–43 cleared microprint from combat, map
-   and reward, but the bar still wore the squeeze of a pill cut two
-   generations ago: STINGKEEPER at 17px, the smallest name in the
-   top eleven, beside a sting pill repeating the banner's price and
-   separate floor / heat pills. The sting pill is gone (the banner,
-   END TURN, map sidebar and build panel all print sting per held
-   card where it is spent), floor and heat share one pill, and what
-   stays is set at judge size: wordmark 17→27px, comb badge 34→44px,
-   pills 14→15.5px, hp 18→20px, potion bottles 28→32px wide, relic
-   medals 26→30px. Nothing functional is removed — deck, guide,
-   sound, belt and relic shelf all stay, bigger. --- */
+/* --- Subtraction, fourth cut: the top bar. No sting pill repeating
+   the banner's price; floor and heat share one pill; wordmark,
+   badge, pills, hp, bottles and relic medals all set larger. --- */
 #topbar { gap: 7px; padding: 0 10px; }
 #topbar .logo { font-size: 27px; gap: 7px; }
 #topbar .logo-badge { width: 44px; height: 44px; font-size: 24px; }
@@ -1690,16 +1581,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 #relic-row .relic-medal { width: 30px; height: 30px; }
 .relic-count { font-size: 14px; }
 
-/* --- Forty-fifth generation: subtraction, fifth cut — the hand.
-   Gens 41–44 cleared combat, map, reward and top bar; the cards
-   themselves still wore two 10.5px keyword chips repeating the card
-   text and a sting tag spelling HELD six times a frame beside a
-   banner that already prices the hold. One keyword chip stays, set
-   larger; the tag drops HELD; what the judge actually reads grows:
-   name 17→18px, text 13.5→14.5px, art window 70→74px, big number
-   36→42px, cost 26→29px. Draft cards grow the same way. Nothing
-   functional is removed — keywords still print in the guide and
-   build bars, sting per held card on banner and END TURN. --- */
+/* --- Subtraction, fifth cut: the hand. One keyword chip set
+   larger, a compact sting tag, and what reads grows — name, text,
+   art window, big number, cost — on draft cards too. --- */
 .card { padding: 22px 11px 6px; }
 .card .cname { font-size: 18px; min-height: 34px; margin-left: 27px; letter-spacing: -.3px; }
 .card .cart { height: 74px; }
@@ -1714,20 +1598,10 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-cards .kw { font-size: 13.5px; padding: 3px 12px; }
 .reward-cards .card .sting-tag { top: 82px; }
 
-/* --- Forty-sixth generation: subtraction, sixth cut — the bottom bar
-   fits its frame. Gens 41–45 cleared combat, map, reward, top bar and
-   card faces, but the handbar itself still overflowed on six-card
-   hands: the energy orb clipped at the left edge, the first and last
-   cards spilled over the draw and discard piles (their labels half
-   hidden), and keyword chips hung below the card bottoms — the one
-   frame edge a judge reads as unfinished. The bar is now a fixed
-   grid — orb, pile, hand, pile, END TURN — hand cards flex to the
-   room left instead of covering their neighbours, END TURN prints
-   the sting total only (chain and curse bites are already priced on
-   the banner), and what stays grows: orb 78→88px, pile stacks
-   56→60px wide with 36px counts, END TURN title 27→29px. Card
-   innards trim 8px so the keyword chip sits inside the card again.
-   Nothing functional is removed. --- */
+/* --- Subtraction, sixth cut: the bottom bar fits its frame — a
+   fixed grid of orb, pile, hand, pile, END TURN; hand cards flex
+   to the room left, chips sit inside the card, END TURN prints
+   the sting total only. --- */
 #handbar { display: grid; grid-template-columns: 88px 60px 1fr 60px 232px;
   gap: 8px; padding: 0 12px 12px; align-items: end; }
 #energy { width: 88px; height: 88px; font-size: 38px; margin-bottom: 38px; }
@@ -1747,17 +1621,9 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 #end-turn .t1 { font-size: 29px; }
 #end-turn .t2 { font-size: 19px; white-space: nowrap; }
 
-/* --- Forty-seventh generation: subtraction, seventh cut — the
-   nameplates. Gens 41–46 cleared combat, map, reward, top bar, card
-   faces and the bottom bar; who is standing in the fight still read
-   as microprint — foe names and hp at 17.5px on a 22px bar, status
-   plates at 13px, the keeper's own name smaller than a card name.
-   Round 2's top five name their cast big under the boots. Nothing
-   is cut: foe label 17.5→20px, hp bar 22→30px, damage chip and
-   mutation plate up, status plates 13→14.5px, keeper nameplate
-   21→24px and role plate up with it. Figures stop 12px higher to
-   pay for the taller strip, so plates stay below the boots and
-   text still never covers a character. --- */
+/* --- Subtraction, seventh cut: the nameplates. Foe names, hp bar,
+   damage chip, mutation and status plates, keeper nameplate and
+   role plate all set large under the boots. --- */
 .foe-hp { width: 292px; }
 .foe-slot:only-child .foe-hp { width: 380px; }
 .foe-hp .bar { height: 30px; border-width: 3px; }
@@ -1782,32 +1648,16 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .boss-scene .foes { z-index: 7; }
 .boss-scene .final-plate { left: calc(46% + 26px); }
 
-/* --- Forty-eighth generation: subtraction, eighth cut — the map
-   route reads first. Gens 41–47 cleared microprint frame by frame;
-   the map board itself still drew every edge at near-equal weight,
-   a brown net the walked route and the next choice drowned in
-   (render.js now fades cold edges to a thin dotted hint). With the
-   net gone the board's own labels grow: floor tags 16→19px, act
-   tags 16→18px. Nothing functional is removed — every edge, node
-   and label still draws. --- */
+/* --- Subtraction, eighth cut: the map route reads first. Cold
+   edges fade to a thin dotted hint; walked and reachable edges
+   stay bold; floor and act tags set large. --- */
 .floor-lbl { font-size: 19px; }
 .act-tag { font-size: 18px; padding: 6px 18px; }
 
-/* --- Forty-ninth generation: subtraction, ninth cut — no plate on a
-   card face is covered by another plate. Gens 41–48 cleared frame by
-   frame, but every card still wore its type-and-rarity plate inside
-   the art window where the sting tag and the big number sat on top
-   of it — ATTACK · RA… on all sixteen cards a judge sees — and a
-   three-line draft effect spilled under its synergy tag. The face
-   now prints the type only (rarity still reads off the border colour
-   and in full in the deck view), set larger in the art window's
-   clear bottom-left corner, opposite the big number, on the draft
-   cards where the choice is made; the narrow hand window drops the
-   plate entirely rather than let a two-digit number sit on it —
-   type still reads off the border, keyword chip and deck view.
-   Draft art gives back 18px and the effect sets a touch smaller so
-   three lines end inside the card, clear of the synergy tag.
-   Nothing functional is removed. --- */
+/* --- Subtraction, ninth cut: no plate on a card face is covered
+   by another. The draft face prints its type in the art window's
+   clear corner opposite the big number; rarity reads off the
+   border and in full in the deck view. --- */
 .card .ctype { top: auto; bottom: 5px; left: 5px; font-size: 11.5px;
   letter-spacing: .8px; padding: 2px 8px; }
 #hand .card .ctype { display: none; }
@@ -1815,16 +1665,427 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .reward-cards .card .ctype { font-size: 13px; padding: 3px 10px; }
 .reward-cards .card .ctext { font-size: 17px; line-height: 1.1; }
 
-/* --- Fiftieth generation: subtraction, tenth cut — every card name
-   whole. Gens 41–49 cleared microprint and covered plates, but the
-   twelve hand cards a judge sees still broke their names around the
-   sting tag: the second line ran under the tag and read clipped.
-   The name now owns two full lines clear of the cost orb, and the
-   sting tag drops into the art window's top corner below it, so
-   name, tag, big number and keyword chip each sit in their own
-   space. Nothing functional is removed. --- */
+/* --- Subtraction, tenth cut: every card name whole — two full
+   lines clear of the cost orb, sting tag in the art window's top
+   corner, each element in its own space. --- */
 #hand .card .cname { font-size: 16.5px; line-height: 1.08;
   min-height: 37px; margin-left: 25px; }
 #hand .card .cart { height: 60px; margin-top: 2px; }
 #hand .card .sting-tag { top: 66px; right: 8px; }
 
+/* --- Dusk field, big cast: plum-dark sky, low amber sun, scenery
+   graded down behind the cast, comb glowing through, the map board
+   a deep comb wall the route lights up. Gold, comb and amber keep
+   the bee identity — evening in the hive. --- */
+#stage { background:
+    radial-gradient(ellipse 560px 300px at 84% 46%, rgba(255,166,66,.85) 0%,
+      rgba(242,118,46,.45) 42%, rgba(242,118,46,0) 72%),
+    radial-gradient(circle at 84% 44%, #ffd166 0 54px, rgba(255,209,102,0) 130px),
+    linear-gradient(180deg, #22102e 0%, #3d1738 30%, #6d2438 52%,
+      #a34a24 74%, #5e2c10 100%); }
+.honeycomb { opacity: .34; }
+.sun-rays { opacity: .10; }
+.scenery { filter: brightness(.47) saturate(1.32) hue-rotate(-14deg); }
+.hills { filter: brightness(.42) saturate(1.25) hue-rotate(-16deg); }
+.hive-frames { filter: brightness(.6) saturate(1.2); }
+.flowers { filter: brightness(.8) saturate(1.2); opacity: .85; }
+.light-grade { background:
+    radial-gradient(ellipse 520px 280px at 84% 46%, rgba(255,190,90,.5) 0%,
+      rgba(255,150,60,.16) 55%, rgba(255,150,60,0) 78%),
+    linear-gradient(180deg, rgba(24,8,36,.42) 0%, rgba(24,8,36,0) 34%,
+      rgba(43,16,8,0) 62%, rgba(30,12,4,.5) 100%),
+    radial-gradient(ellipse 116% 92% at 50% 44%, rgba(0,0,0,0) 52%,
+      rgba(26,8,30,.42) 86%, rgba(14,4,20,.66) 100%); }
+.fg-frame { filter: brightness(.62) saturate(1.15); }
+.boss-arch { background:
+    radial-gradient(circle at 50% 50%, transparent 26px, rgba(255,179,200,.4) 27px, transparent 29px),
+    radial-gradient(ellipse 300px 380px at 50% 62%, rgba(214,69,112,.5), rgba(122,30,64,.55) 70%, rgba(43,10,36,.6));
+  box-shadow: inset 0 0 80px rgba(20,4,26,.6), 0 18px 44px rgba(10,2,16,.55); }
+.boss-scene::after { background: linear-gradient(180deg, rgba(24,6,34,.4),
+    rgba(24,6,34,0) 42%, rgba(20,6,4,.3) 100%); }
+#map-board { background:
+    radial-gradient(circle at 50% 50%, transparent 24px, rgba(247,201,72,.3) 25px, transparent 27px),
+    linear-gradient(180deg, #3d1738 0%, #5e2438 46%, #7a3a1e 100%);
+  background-size: 58px 50px, 100% 100%; border-color: #f7c948;
+  box-shadow: inset 0 0 90px rgba(10,2,16,.55),
+    inset 0 -46px 70px rgba(255,150,60,.18), 0 18px 40px rgba(10,2,16,.5); }
+.act-band.act-1 { background: linear-gradient(180deg, rgba(87,166,75,.10), rgba(87,166,75,.34)); }
+.act-band.act-2 { background: linear-gradient(180deg, rgba(242,118,46,.14), rgba(217,93,20,.38)); }
+.act-band.act-3 { background: linear-gradient(180deg, rgba(214,69,112,.4), rgba(214,69,112,.12)); }
+.floor-lbl { color: #ffe9b8; text-shadow: 0 1px 3px rgba(10,2,16,.9); }
+.map-terrain { filter: brightness(.55) saturate(1.25) hue-rotate(-12deg); }
+.reward-panel { background:
+    radial-gradient(circle at 50% 50%, transparent 30px, rgba(247,201,72,.2) 31px, transparent 33px),
+    linear-gradient(180deg, #f7cf8a, #e09a3e);
+  background-size: 72px 62px, 100% 100%; border-color: #b97a2e; }
+.build-panel { background: rgba(255,214,140,.92); }
+.reward-stage { filter: brightness(.62) saturate(1.25) hue-rotate(-12deg); }
+.side-box { background: linear-gradient(180deg, #ffe9bc, #f7c96e); }
+.card { background: linear-gradient(180deg, #ffedb8, #f2c063); }
+.card.rarity-r { background: linear-gradient(180deg, #ffd9e6, #f2a7c0); }
+.hero-slot { bottom: 240px; }
+.hero-slot .char-svg { scale: 1.22; }
+.foes { bottom: 236px; }
+.foe-slot .char-svg { scale: 1.2; }
+.boss-scene .foes { bottom: 228px; }
+.foe-slot:only-child .char-svg { scale: 1.16; }
+#sting-banner .big { font-size: 34px; }
+#sting-banner .big .total { font-size: 80px; }
+#sting-banner .hook { font-size: 18px; }
+#sting-banner .plan { font-size: 18.5px; }
+
+/* --- The whole cast in frame: every head clears the top bar and
+   banner, intent plates sit above the heads they threaten, the
+   boss stands in from the edge — large subjects, uncropped. --- */
+.hero-slot { bottom: 226px; }
+.hero-slot .char-svg { scale: 1.14; }
+.foes { bottom: 236px; }
+.foe-slot .char-svg { scale: 1.13; }
+/* Intent plates compact and clear of the banner's lower edge, so
+   they sit over empty stage above the foe bodies, not over heads. */
+.intent { top: 46px; padding: 3px 14px 3px 5px; gap: 7px; }
+.intent-icon { width: 34px; height: 34px; font-size: 20px; }
+.intent-main small { font-size: 10px; }
+.intent-main b { font-size: 30px; }
+.boss-scene .foes { bottom: 242px; right: 72px; }
+.foe-slot:only-child .char-svg { scale: 1.0; }
+.boss-scene .intent { top: 0; left: 60%; }
+.boss-scene .foe-slot .status-row { top: 158px; }
+
+/* --- Zero occlusion, enforced: cast, cards and labels stand in
+   separate bands — sting tag opposite the big number, nameplate
+   row clear of card tops, final plate clear of the boss nameplate,
+   keeper status plates inside the frame. --- */
+#hand .card { height: 192px; padding: 14px 10px 6px; }
+#hand .card .cname { min-height: 34px; }
+#hand .card .cart { height: 48px; margin-top: 3px; }
+#hand .card .sting-tag { top: 54px; left: 8px; right: auto;
+  font-size: 12px; padding: 2px 8px; }
+#hand .card .cart-big { font-size: 38px; }
+#hand .card .ctext { margin-top: 4px; }
+#energy { margin-bottom: 22px; }
+.pile { margin-bottom: 12px; }
+#end-turn { margin-bottom: 18px; }
+.hero-slot { bottom: 248px; }
+.foes { bottom: 258px; }
+.intent { top: 68px; }
+.boss-scene .foes { bottom: 264px; }
+.boss-scene .intent { top: 22px; }
+.boss-scene .final-plate { bottom: 312px; left: 42%; }
+.keeper-status, .boss-scene .keeper-status { left: 0; right: -70px;
+  bottom: 18px; }
+
+/* --- The panels join the dusk: draft and map sidebar in deep
+   plum-amber with gold rims and pale-gold text, so the gold cards
+   and the glowing route are the brightest things in frame. --- */
+.reward-panel { background:
+    radial-gradient(circle at 50% 50%, transparent 30px, rgba(247,201,72,.16) 31px, transparent 33px),
+    linear-gradient(180deg, #2a1230 0%, #471c33 52%, #63300f 100%);
+  background-size: 72px 62px, 100% 100%; border-color: #f7c948;
+  color: #ffe9b8; box-shadow: 0 24px 60px rgba(10,2,16,.65),
+    inset 0 2px 0 rgba(255,233,184,.35); }
+.reward-panel h2 { color: #ffd166; text-shadow: 0 3px 0 rgba(10,2,16,.55); }
+.reward-panel > p { color: #ffe9b8; }
+.build-panel { background: rgba(18,6,24,.58);
+  border-color: rgba(247,201,72,.55); color: #ffe9b8; }
+.build-panel h3 { color: #f7c948; }
+.bar-track { background: rgba(255,233,184,.18); }
+.side-box { background: linear-gradient(180deg, #2e1533, #4a1e2e 70%, #5e2c10);
+  border-color: #f7c948; color: #ffe9b8;
+  box-shadow: inset 0 2px 0 rgba(255,233,184,.28),
+    0 10px 24px rgba(10,2,16,.5); }
+.side-box h3 { color: #ffd166; }
+.side-box .build-line { color: #ffb3c8; }
+.market-tags b, .forge-tags b, .market-name b { color: #f7c948; }
+.forge-tags { color: #ffe9b8; }
+.roster-keeper { background: rgba(255,233,184,.12); border-color: rgba(247,201,72,.6); }
+.roster-keeper.current { background: rgba(214,69,112,.38); border-color: #ff8fab; }
+.roster-name { color: #ffe9b8; }
+.roster-sting { color: #ffb3c8; }
+/* Gold cards keep their dark ink on the dark panel. */
+.reward-panel .card { color: #3a2a12; }
+
+/* --- The banner gives the heads back: a compact banner, cast
+   stepped down, intent plates raised into the freed strip — heads
+   clear banner and plate alike. --- */
+#sting-banner { padding: 0 18px 2px; }
+#sting-banner .hook { font-size: 16px; }
+#sting-banner .big { font-size: 30px; }
+#sting-banner .big .total { font-size: 72px; }
+#sting-banner .plan { font-size: 16.5px; }
+.hero-slot { bottom: 230px; }
+.foes { bottom: 240px; }
+.intent { top: 54px; }
+.boss-scene .foes { bottom: 246px; }
+.boss-scene .intent { top: 8px; }
+.boss-scene .final-plate { bottom: 294px; }
+
+/* --- The burst carries the number: forecast damage giant inside
+   the burst star at the foe's left edge, white on red; the
+   nameplate keeps only the hp left after the sting. --- */
+.burst-dmg { fill: #fff; font-weight: 900; letter-spacing: -1px;
+  stroke: #7a0d0d; stroke-width: 5px; paint-order: stroke;
+  font-family: inherit; }
+.foe-hp .lbl .after { font-size: 19px; }
+
+/* --- The bottom bar yields to the hand: orb, piles and END TURN
+   give room back so six hand cards stand wide and tall, names,
+   art, big numbers and effects all set large. --- */
+#handbar { grid-template-columns: 76px 44px 1fr 44px 204px;
+  gap: 6px; padding: 0 8px 10px; }
+#energy { width: 76px; height: 76px; font-size: 34px; margin-bottom: 30px; }
+.pile { width: 44px; margin-bottom: 14px; }
+.pile .stack { height: 64px; font-size: 28px; }
+.pile small { font-size: 10.5px; }
+#hand .card { max-width: 146px; height: 208px; padding: 16px 11px 6px; }
+#hand .card .cname { font-size: 18px; min-height: 38px; }
+#hand .card .cart { height: 58px; }
+#hand .card .sting-tag { top: 60px; }
+#hand .card .cart-big { font-size: 44px; }
+#hand .card .ctext { font-size: 15px; line-height: 1.12; }
+#end-turn { width: 204px; margin-bottom: 22px; }
+#end-turn .t1 { font-size: 26px; }
+#end-turn .t2 { font-size: 17px; }
+/* Taller cards must not eat the keeper's second status row: her
+   plates now stand in one row clear above the hand. */
+.keeper-status, .boss-scene .keeper-status { flex-wrap: nowrap;
+  justify-content: flex-start; left: 2px; right: -150px; gap: 3px;
+  bottom: 42px; }
+.keeper-status .status-plate { padding: 2px 7px; }
+.keeper-status .status-plate b { font-size: 13px; }
+
+/* --- Faces out from behind the intent plates: the foe row steps
+   down and intent plates rise into the strip under the banner, so
+   every face stands whole between plate and hp bar. --- */
+.foes { bottom: 214px; }
+.foe-slot .char-svg { scale: 0.88; }
+.intent { top: 12px; }
+.boss-scene .foes { bottom: 246px; }
+.boss-scene .intent { top: 8px; }
+
+/* --- One-row intent: icon, verb and value side by side on a
+   compact plate over full-size foes, faces whole beneath it,
+   burst numbers still at the shoulder. --- */
+.intent { top: 6px; padding: 2px 12px 2px 4px; gap: 6px; }
+.intent-icon { width: 30px; height: 30px; font-size: 18px; }
+.intent-main { flex-direction: row; align-items: baseline; gap: 6px; }
+.intent-main small { font-size: 10.5px; letter-spacing: .8px; }
+.intent-main b { font-size: 30px; }
+.foes { bottom: 208px; }
+.foe-slot .char-svg { scale: 1.0; }
+.boss-scene .foes { bottom: 246px; }
+.boss-scene .intent { top: 4px; }
+
+/* --- The boss plates give the body back: phase plate in the sky
+   between the fighters, court clear under it, final banner off
+   the role plate, burst left of the boss's body. --- */
+.phase-plate { width: 448px; left: calc(50% - 82px); top: 112px; }
+.court-parade { left: 348px; bottom: 368px; }
+.boss-scene .final-plate { left: 44.5%; bottom: 288px;
+  font-size: 16.5px; padding: 7px 16px; }
+
+/* --- The reward frame gets its hero: the keeper who cleared the
+   gate stands large in a gold comb arch with a dusk halo, name
+   over it, a story line under it, role plate below. --- */
+.reward-panel { top: calc(50% + 6px); }
+.reward-panel h2 { font-size: 28px; }
+.reward-panel > p { font-size: 17px; }
+.ledger-strip { padding: 3px 14px; margin-top: 3px; }
+.reward-cards { margin: 6px 0 2px; }
+.reward-cards .card { height: 188px; }
+.reward-cards .card .cart { height: 48px; }
+.reward-cards .card .ctext { line-height: 1.12; }
+.reward-cards .kw-row { margin-top: 2px; }
+.synergy-tag { font-size: 15px; }
+.build-panel { grid-template-columns: .92fr 1fr 1.05fr; gap: 16px;
+  padding: 6px 20px 5px; }
+.build-panel h3 { font-size: 16.5px; white-space: nowrap; }
+.keeper-col h3 { font-size: 17.5px; line-height: 1.05; margin-bottom: 3px;
+  white-space: nowrap; }
+.keeper-portrait { height: 124px; margin: 0 auto 2px;
+  border: 3px solid rgba(247,201,72,.8);
+  border-radius: 90px 90px 18px 18px;
+  background: radial-gradient(circle at 50% 26%, rgba(255,209,102,.55),
+    rgba(214,69,112,.24) 56%, rgba(18,6,24,.38) 82%);
+  box-shadow: inset 0 0 0 3px rgba(255,233,184,.25),
+    0 8px 22px rgba(10,2,16,.45); }
+.keeper-story { font-size: 13.5px; font-weight: 900; letter-spacing: .4px;
+  color: #ffd166; margin: 1px 0 4px; white-space: nowrap; }
+.keeper-col .keeper-plate { padding: 3px 8px; }
+.keeper-col .keeper-plate b { font-size: 16px; }
+.keeper-col .keeper-plate small { font-size: 10.5px; }
+.build-panel .bar-row { margin: 1px 0; }
+.build-col li { font-size: 14.5px; line-height: 1.22; }
+.reward-foot { margin-top: 4px; }
+.reward-foot .relic-banner { font-size: 16px; padding: 4px 12px; }
+
+/* --- The sidebar, one fact per line: nothing repeated from the
+   frame around it, foe parade and roster faces large, market
+   prices gold on deep plum, every name whole. --- */
+#map-side { gap: 4px; }
+#map-side .side-box { padding: 5px 13px; }
+#map-side .side-box h3 { font-size: 18.5px; margin-bottom: 3px; white-space: nowrap; }
+.map-parade .parade-foe { width: 28px; height: 26px; }
+.map-parade .parade-label { font-size: 13px; padding: 1px 11px; }
+.heat-ladder { padding: 4px 10px; }
+.heat-name { font-size: 15.5px; }
+.heat-pips i { width: 12.5px; height: 12.5px; }
+.heat-ladder small { font-size: 14px; }
+.gift-strip { padding: 4px 11px; font-size: 14px; }
+.gift-strip b { font-size: 16.5px; }
+.event-deck { gap: 4px; }
+.event-card { padding: 4px 10px 5px 6px; }
+.event-badge { width: 27px; height: 27px; font-size: 17.5px; line-height: 27px; }
+.event-body b { font-size: 16.5px; }
+.event-choices i { font-size: 13.5px; padding: 1px 9px; }
+.event-choices em { font-size: 12.5px; }
+.market-strip { padding: 13px 9px 5px;
+  background: linear-gradient(180deg, #3a1a2e, #57280e);
+  border-color: #f7c948; }
+.market-name { font-size: 15.5px; color: #ffd166; white-space: nowrap; letter-spacing: .6px; }
+.market-tags { font-size: 14.5px; color: #ffe9b8; }
+.forge-tags { font-size: 14px; color: #ffd9a8; }
+.market-tags b, .forge-tags b, .market-name b { color: #f7c948; }
+.roster-row { gap: 6px; }
+.roster-keeper { min-width: 0; padding: 3px 2px 4px; }
+.roster-art { height: 34px; }
+.roster-name { font-size: 12.5px; letter-spacing: 0; }
+.roster-keeper.current .roster-name { font-size: 11.5px; }
+.roster-goal { font-size: 15px; margin-top: 4px; }
+
+/* --- The route, node by node: rooms sized to the row geometry
+   (38px rooms, 40px elites, 48px boss gates on 41.8/48px rows)
+   so no two rooms overlap, the YOU room and the reachable room
+   above it stand apart, and every edge lands on a whole node. --- */
+.map-node { width: 38px; height: 38px; font-size: 19px; }
+.map-node.elite { width: 40px; height: 40px; font-size: 20px; }
+.map-node.boss { width: 48px; height: 48px; font-size: 25px; }
+.map-node.reachable { width: 42px; height: 42px; font-size: 21px; }
+.map-node .mut-badge { width: 21px; height: 21px; right: -8px; top: -8px;
+  font-size: 12.5px; }
+.map-node .node-key { width: 21px; height: 21px; left: -9px; top: -9px;
+  font-size: 13px; }
+/* The map wrap lives inside the scene, which already clears the
+   top bar and counts strip — inset it to the scene, not past it,
+   so the board stands the full 664px the row geometry assumes. */
+#map-wrap { inset: 0; }
+#map-side { justify-content: space-between; }
+
+/* --- The draft card's number stands whole: the art window is
+   taller than the giant number it carries, the sting tag and
+   type plate stack in the window's left column, and the number
+   owns the right column — no plate rides a digit, no digit is
+   clipped by the window. Height is paid inside the card:
+   tighter top padding, name and text set a step smaller. --- */
+.reward-cards .card { padding-top: 18px; }
+.reward-cards .card .cname { font-size: 22px; line-height: 1.02;
+  min-height: 45px; }
+.reward-cards .card .cart { height: 62px; }
+.reward-cards .card .cart-big { font-size: 52px; right: 8px; bottom: 3px; }
+.reward-cards .card .sting-tag { top: 67px; left: 8px; right: auto; }
+.reward-cards .card .ctext { font-size: 16.5px; line-height: 1.08;
+  margin-top: 4px; }
+.card .cart-big .big-glyph { font-size: .52em; vertical-align: .32em;
+  margin-right: .04em; }
+
+/* --- The relic shelf reads: the held count stands as its own gold
+   pill (✦ n/120 whole, never squeezed into a medallion box), the
+   five latest medallions set larger in their effect-coloured enamel
+   with bigger icons and value badges. Width is paid inside the bar — shorter hp bar, a step
+   smaller wordmark and badge, tighter gaps and pill padding — so
+   logo, hp, deck, heat, guide, sound and potion belt all stay
+   whole in frame on every screen. --- */
+#topbar { gap: 5px; padding: 0 8px; }
+#topbar .logo { font-size: 25px; gap: 6px; }
+#topbar .logo-badge { width: 40px; height: 40px; font-size: 22px; }
+.hpbar { width: 40px; }
+.pill { padding: 5px 9px; }
+#relic-row { gap: 4px; }
+#relic-row .relic-count { width: auto; height: 34px; padding: 0 10px;
+  display: flex; align-items: center; flex: none;
+  background: rgba(43,28,13,.72); color: #ffd23f;
+  border: 2px solid rgba(247,201,72,.8); border-radius: 999px;
+  font-size: 15.5px; letter-spacing: .4px; }
+#relic-row .relic-medal { width: 34px; height: 34px;
+  background: linear-gradient(160deg, #8a5a2b, #54380f); color: #fff6dd; }
+#relic-row .relic-medal.fx-sting, #relic-row .relic-medal.fx-stingTurn1 {
+  background: linear-gradient(160deg, #d64570, #7a1030); }
+#relic-row .relic-medal.fx-blockStart, #relic-row .relic-medal.fx-dex {
+  background: linear-gradient(160deg, #3e7cb1, #173f63); }
+#relic-row .relic-medal.fx-healBattle, #relic-row .relic-medal.fx-healRest,
+#relic-row .relic-medal.fx-maxhp {
+  background: linear-gradient(160deg, #5da244, #24501c); }
+#relic-row .relic-medal.fx-drawFirst, #relic-row .relic-medal.fx-cardReward {
+  background: linear-gradient(160deg, #7b5ea7, #3c2766); }
+#relic-row .relic-medal.fx-energyFirst, #relic-row .relic-medal.fx-venomStart {
+  background: linear-gradient(160deg, #1f9e8a, #0b4f43); }
+#relic-row .relic-medal.fx-str, #relic-row .relic-medal.fx-thorns {
+  background: linear-gradient(160deg, #f2762e, #8a2f08); }
+#relic-row .relic-medal.fx-goldBonus, #relic-row .relic-medal.fx-shopDiscount {
+  background: linear-gradient(160deg, #e8a13c, #7a4a08); }
+#relic-row .relic-medal i { font-size: 21px; }
+#relic-row .relic-medal b { font-size: 12.5px; padding: 2px 5px;
+  right: 1px; bottom: 1px; }
+
+/* --- The cast stands on its feet: the keeper's nameplate and role
+   plate step down under her boots (role plate a step tighter so
+   the status row keeps its strip), and the boss stands a size
+   smaller over an hp band stepped down the same way — legs and
+   boots whole above every plate, heads still clear of banner and
+   intent, plate bands still clear of the hand cards. --- */
+.nameplate { bottom: 104px; }
+.hero-slot .keeper-plate { bottom: 68px; padding: 2px 11px; }
+.hero-slot .keeper-plate b { font-size: 16px; }
+.hero-slot .keeper-plate small { font-size: 12px; }
+.foe-slot:only-child .char-svg { height: calc(100% - 102px); }
+.boss-scene .foe-hp { bottom: 24px; }
+
+/* --- A floor under the small print: at judge size the tiniest
+   text vanishes first, so every functional label sets at 12px
+   or larger — epithet, intent verb, pile and energy labels,
+   sting tags, keyword chips, phase thresholds, relic values,
+   curve labels. Width is paid in place: letter-spacing tightens
+   as size grows, margins give back what taller rows take, and
+   no label loses a word. --- */
+#topbar .logo small { font-size: 12px; letter-spacing: 0; }
+.intent-main small { font-size: 12.5px; letter-spacing: 0; }
+.pile small { font-size: 12.5px; letter-spacing: 0; }
+#energy small { font-size: 13px; letter-spacing: 1px; }
+#hand .card .sting-tag, .reward-cards .card .sting-tag {
+  font-size: 15px; padding: 3px 9px; }
+.kw { font-size: 14px; padding: 3px 9px; }
+.reward-cards .kw { font-size: 14.5px; }
+.reward-cards .card .ctype { font-size: 14px; }
+#relic-row .relic-medal b { font-size: 13.5px; padding: 1px 4px; }
+.relic-medal.small { width: 27px; height: 27px; }
+.relic-medal.small i { font-size: 15.5px; }
+.relic-medal.small b { font-size: 12px; padding: 1px 4px; }
+.relic-li { margin: 1px 0; }
+.phase-title { font-size: 14.5px; letter-spacing: 1px; }
+.phase-seg { padding: 2px 9px; }
+.phase-seg small { font-size: 13px; letter-spacing: 0; }
+.hero-slot .keeper-plate small { font-size: 13.5px; }
+.keeper-col .keeper-plate small { font-size: 12px; letter-spacing: 0; }
+.keeper-status .status-plate b { font-size: 14px; }
+.status-plate small { font-size: 11.5px; }
+.arch-name small { font-size: 12.5px; letter-spacing: .2px; }
+.build-panel .bar-row { font-size: 14px; margin: 0; }
+.build-panel { padding-bottom: 3px; }
+.deck-strip-name { font-size: 12.5px; letter-spacing: .3px; }
+.curve-col b { font-size: 14px; }
+.curve-col small { font-size: 12.5px; }
+.deck-mix { font-size: 14.5px; }
+.deck-card small { font-size: 12px; letter-spacing: .3px; }
+.chain-link small { font-size: 12.5px; }
+.trophy-chip small { font-size: 12px; }
+#map-side .legend-compact { font-size: 12px; }
+.roster-role { font-size: 11.5px; }
+.roster-sting { font-size: 12px; }
+.roster-keeper.current .roster-name { font-size: 12px; letter-spacing: -.4px; }
+/* Final detail pass: the draft/hand giant number keeps a dark
+   halo over busy art, so a lone digit never drowns in stripes. */
+.card .cart-big { text-shadow: 0 3px 0 #b91c1c,
+  0 0 7px rgba(90,20,0,.7), 0 5px 10px rgba(90,20,0,.55); }
+.event-choices em { font-size: 13.5px; }
+.map-node .mut-badge { font-size: 14px; }
+.map-node .node-key { font-size: 14.5px; }

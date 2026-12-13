@@ -1,47 +1,14 @@
-// ROLE: the whole game rules — seeded runs, the 15-floor honeycomb map,
-// battles with shown intents, and the sting rule that defines STINGKEEPER:
-// when you end your turn, every card left in your hand stings a foe for your
-// sting value before it is discarded. Holding cards is an attack. Bosses
-// fight in three phases — crossing 2/3 hp arms +1 strength, crossing
-// 1/3 enrages (+2 strength, +10 block) — so a sting that crosses a
-// threshold is a decision, not free damage. Pure logic, no DOM, so the
-// same engine drives the page and the test robot.
-// Every run also keeps a ledger — battles, foes down, stings and sting
-// damage — scored into one number and an S–D grade, so a finished run
-// settles into a result worth sharing, seed included. Difficulty is a
-// ladder, not a switch: HIVE HEAT 1–10 stacks ten named curses (thicker
-// hides, sharper mandibles, leaner stores…) chosen on the title screen,
-// printed in the top bar and on the map, and paid for in score.
-// Potions are the belt every deckbuilder carries: 24 bottled effects
-// in 3 slots, dropped by battles (elites and bosses always), sold in
-// the mite market, and drunk mid-battle for free — heal, armour,
-// energy, draw, a sharper sting, or a blast poured over every foe.
-// Rest nodes are the wax forge: heal, sharpen the sting, or forge any
-// one card you choose (+3 to its numbers, gold-framed forever) — the
-// map quotes the next forge floor and how much of the deck is forged.
-// Twenty-four trophies hang over the climb, each a real threshold over
-// the ledger — stings landed, foes down, heat endured, grade earned —
-// counted live in the counts strip and settled on the end panel.
-// Greed has a price in the deck itself: twelve curse cards ride along
-// when an event's rich choice is taken. Unplayable, they never sting a
-// foe — held at end of turn each one bites the keeper instead, so the
-// full-hand attack must be weighed against the curse sitting in it.
-// The mite market's snip (or a kind event) is the way to be rid of one.
-// Elites are variants, not bigger normals: each wears one of twelve
-// named mutations (armored, thorny, veiled, cracked…) previewed on
-// its map node, so choosing an elite route is choosing a known fight.
-// And the climb opens with a choice, not a corridor: three dawn
-// gifts are dealt at the hive gate — relic, sharper sting, thinner
-// deck, gold with a curse — and the keeper keeps exactly one, so
-// the build bends from the first click. The sting itself escalates:
-// SWARM CHAIN pays bonus damage on the later links (links 4–5 +1,
-// 6–7 +2, 8+ +3), so a fuller hand is worth more than the sum of
-// its cards — holding is nonlinear, and the forecast prices every
-// link before you commit. And a climb survives the tab: the whole
-// run — deck, map, battle, ledger and the exact position of the
-// seeded rng — serialises to one checksummed save the page autosaves
-// after every action, so CONTINUE on the title screen resumes
-// mid-battle, not at floor 1.
+// ROLE: the whole game rules, pure logic with no DOM — the same engine
+// drives the page and the test robot. The sting rule defines it: when
+// you end your turn, every card left in your hand stings a foe before
+// it is discarded, later links harder (swarm chain 4–5 +1, 6–7 +2,
+// 8+ +3) — holding cards is an attack, priced before you commit.
+// Seeded 15-floor honeycomb map, shown intents, three-phase bosses,
+// elites wearing 12 named mutations, dawn gifts dealt three keep one,
+// curse cards that bite the keeper if held, mite market and wax
+// forge, 24 potions, HIVE HEAT 1–10, run ledger scored S–D with
+// 24 trophies, and a checksummed save (rng position included) that
+// CONTINUE resumes mid-battle.
 
 import { KEEPERS, CARDS, FOES, RELICS, EVENTS, POTIONS, ACHIEVEMENTS, MUTATIONS, GIFTS, cardByName } from './data.js';
 

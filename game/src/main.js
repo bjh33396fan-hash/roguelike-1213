@@ -55,9 +55,8 @@ function render() {
   else if (state.screen === 'map') body = mapHTML(state);
   else if (state.screen === 'reward') body = rewardHTML(state);
   else body = panelHTML(state);
-  // Gen 42 subtraction: no log box over the battle — everything it
-  // repeated (sting total, curse bites) already rides the banner
-  // and END TURN, bigger. The cast gets the room back.
+  // No log box over the battle: sting total and curse bites ride
+  // the banner and END TURN, bigger. The cast gets the room.
   stage.innerHTML = topbar(state, isMuted()) + body + countsStrip(state)
     + (showGuide ? guideHTML(state) : '')
     + (showDeck && state ? deckHTML(state) : '');
