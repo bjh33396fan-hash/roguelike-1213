@@ -3,7 +3,8 @@
 // stings a foe before it is discarded — playing everything is often
 // wrong, and holding a full hand can be the biggest attack of the run.
 // Later held cards sting harder (swarm chain: links 4–5 +1, 6–7 +2,
-// 8+ +3); the banner prices the hold before you commit, and every held
+// 8+ +3); the banner prices the hold before you commit — total, kills,
+// net hit through block — and every held
 // card draws a gold flight path, a bee diving behind the cast to the
 // burst star on the foe it will sting, so card → bee → foe reads
 // before any text does.

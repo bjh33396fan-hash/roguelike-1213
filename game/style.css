@@ -2089,3 +2089,201 @@ html, body { height: 100%; background: #f7e3ae; font-family: "Avenir Next", "Seg
 .event-choices em { font-size: 13.5px; }
 .map-node .mut-badge { font-size: 14px; }
 .map-node .node-key { font-size: 14.5px; }
+
+/* --- Bright mass, weighed: the cover carried more near-white
+   area than any frame above it, so the cream card faces
+   deepen to amber parchment. Dark ink keeps a
+   6:1-plus contrast on the deepest stop, the red giant number
+   keeps its halo, and the cast — white veil, gold comb, red
+   bursts — becomes the brightest thing in frame again. --- */
+.card { background: linear-gradient(180deg, #f2c97e, #dfa23f); }
+.card.rarity-r { background: linear-gradient(180deg, #f2aec6, #dd7ba0); }
+.card .cart { background:
+    radial-gradient(circle at 82% 18%, #ffe9b8 0 13px, transparent 14px),
+    radial-gradient(circle at 50% 50%, transparent 12px,
+      rgba(150,90,20,.55) 13px, transparent 15px),
+    linear-gradient(180deg, #f2cd7e, #dfa23f);
+  background-size: auto, 30px 26px, auto; border-color: #a86e1c; }
+.keeper-card { background: linear-gradient(180deg, #f2c97e, #dfa23f); }
+
+/* --- Visual rest behind the cast: the backdrop texture was the
+   busiest surface in frame, so comb, rays, hive frames and flowers
+   step back and the vignette pools darker at the corners. The
+   scenery keeps its dusk identity; the cast, bursts and cards —
+   untouched — carry every hard edge the eye is meant to catch. --- */
+#stage { background:
+    radial-gradient(ellipse 560px 300px at 84% 46%, rgba(255,166,66,.42) 0%,
+      rgba(242,118,46,.20) 42%, rgba(242,118,46,0) 72%),
+    radial-gradient(circle at 84% 44%, rgba(255,209,102,.55) 0 54px,
+      rgba(255,209,102,0) 130px),
+    linear-gradient(180deg, #1a0b24 0%, #2e122e 30%, #4c1a2c 52%,
+      #5c241f 78%, #3a1a12 100%); }
+.honeycomb { opacity: .10; }
+.sun-rays { opacity: .16; }
+.frame-box { opacity: .52; }
+.flowers { opacity: .45; }
+.light-grade { background:
+    radial-gradient(circle at 87% 4%, rgba(255,236,160,.55) 0 70px,
+      rgba(255,214,110,.22) 170px, rgba(255,214,110,0) 340px),
+    linear-gradient(180deg, rgba(90,50,0,0) 52%, rgba(74,44,8,.28) 88%,
+      rgba(46,26,4,.48) 100%),
+    radial-gradient(ellipse 112% 88% at 50% 40%, rgba(0,0,0,0) 52%,
+      rgba(52,28,4,.42) 86%, rgba(32,16,2,.66) 100%); }
+
+/* --- Colour hierarchy: every frame ran more saturated than the
+   frames above it, furniture as loud as the cast. Secondary
+   chrome — top bar, counts, nameplates, status, sidebar, ledger —
+   desaturates a step so the keeper, foes, banner, bursts and
+   cards keep the only full-strength colour in frame. --- */
+#topbar, #counts { filter: saturate(.68); }
+.nameplate, .keeper-plate, .status-plate { filter: saturate(.72); }
+#map-side, .build-panel, .ledger-strip { filter: saturate(.74); }
+.card .cart { filter: saturate(.86); }
+
+/* --- Map contrast: the route board was the flattest frame in
+   the set — a mid-mauve wash with the least dark mass and the
+   narrowest luminance spread, so nodes and paths sat in it
+   instead of standing out of it. The board drops to deep
+   plum night, act bands deepen with it, terrain dims a step
+   further, and nodes gain a gold rim-light; floor labels and
+   act tags keep their pale ink on the darker ground. --- */
+#map-board { background:
+    radial-gradient(circle at 50% 50%, transparent 24px, rgba(247,201,72,.22) 25px, transparent 27px),
+    linear-gradient(180deg, #1d0a26 0%, #33102e 46%, #47200f 100%);
+  background-size: 58px 50px, 100% 100%;
+  box-shadow: inset 0 0 110px rgba(6,1,12,.72),
+    inset 0 -46px 70px rgba(255,150,60,.10), 0 18px 40px rgba(10,2,16,.5); }
+.act-band.act-1 { background: linear-gradient(180deg, rgba(46,110,44,.16), rgba(46,110,44,.42)); }
+.act-band.act-2 { background: linear-gradient(180deg, rgba(178,74,18,.20), rgba(178,74,18,.46)); }
+.act-band.act-3 { background: linear-gradient(180deg, rgba(150,32,74,.48), rgba(150,32,74,.16)); }
+.map-terrain { filter: brightness(.38) saturate(1.2) hue-rotate(-12deg); }
+.map-node { box-shadow: 0 0 0 2px rgba(247,201,72,.55),
+    0 6px 14px rgba(6,1,12,.65); }
+
+/* --- Edge rest in the combat chrome: the fight frames carried
+   more hard micro-edges than any frame above them — every chip,
+   plate and pill outlined at full contrast, so the eye had no
+   quiet surface between banner and hand. Secondary chrome now
+   also drops a step of contrast (not just saturation): top bar,
+   counts, intent, nameplates, keeper and status plates, piles
+   and the end-turn frame soften toward their ground, while the
+   cast, banner, bursts, giant numbers and card faces keep every
+   hard edge. Nothing is removed and no label shrinks. --- */
+#topbar, #counts { filter: saturate(.68) contrast(.84); }
+.intent, .nameplate, .keeper-plate, .status-plate {
+  filter: saturate(.72) contrast(.86); }
+.pile, #energy { filter: saturate(.8) contrast(.88); }
+#end-turn { filter: saturate(.9) contrast(.92); }
+.card { border-color: rgba(90,50,10,.55); }
+.card .ctext, .card .ctype, .card .kw { filter: contrast(.9); }
+.intent { border-color: rgba(255,246,221,.45);
+  box-shadow: 0 6px 14px rgba(60,5,10,.35); }
+.pill { border-color: rgba(247,201,72,.28); }
+.nameplate, .keeper-plate, .status-plate {
+  box-shadow: 0 4px 10px rgba(30,8,4,.3); }
+#hand .card { box-shadow: 0 8px 18px rgba(60,35,0,.28); }
+/* The same hierarchy on the route board, still the narrowest
+   luminance spread in the set: the ground drops another step
+   toward black-plum while nodes and floor labels lift, so the
+   route reads as lit rooms on night ground. */
+#map-board { background:
+    radial-gradient(circle at 50% 50%, transparent 24px, rgba(247,201,72,.16) 25px, transparent 27px),
+    linear-gradient(180deg, #12061c 0%, #200a24 46%, #2e1408 100%);
+  background-size: 58px 50px, 100% 100%; }
+.map-node { filter: brightness(1.18) drop-shadow(0 5px 5px rgba(0,0,0,.55)); }
+.map-node.done { filter: saturate(.3) brightness(.8); }
+.floor-lbl { color: #e8c98a; }
+
+/* --- Depth of field: the combat frames still carried more hard
+   micro-edges than any frame above them, and the remaining ones
+   were backdrop texture — comb, hills, hive frames, flowers and
+   foreground leaves all in focus at once, competing with the
+   cast. The backdrop now sits out of focus like a photographed
+   stage: far scenery softest, near leaves soft, while keeper,
+   foes, banner, bursts, flight paths and cards stay razor
+   sharp. Nothing is removed; the dusk identity reads through
+   the blur. --- */
+.scenery { filter: brightness(.47) saturate(1.32) hue-rotate(-14deg)
+    blur(4.5px); transform: scale(1.03); }
+.hills { filter: brightness(.42) saturate(1.25) hue-rotate(-16deg)
+    blur(3px); }
+.hive-frames { filter: brightness(.6) saturate(1.2) blur(2.4px); }
+.flowers { filter: brightness(.8) saturate(1.2) blur(2px); }
+.fg-frame { filter: brightness(.62) saturate(1.15) blur(3px);
+  transform: scale(1.03); }
+.reward-stage { filter: brightness(.62) saturate(1.25)
+    hue-rotate(-12deg) blur(3px); transform: scale(1.03); }
+/* The plate band under the cast was the densest hard-edge strip
+   in frame; its plates soften one more step toward the ground
+   so the sharp cast stands off them. Text size is untouched. */
+.intent, .nameplate, .keeper-plate, .status-plate {
+  filter: saturate(.66) contrast(.78); }
+#topbar, #counts { filter: saturate(.62) contrast(.78); }
+
+/* --- Cool counterpoint: every frame ran three-quarters warm
+   pixels with almost no cool ground, so the amber cast, banner
+   and cards glowed against more amber. The frame furniture now
+   goes indigo night — top bar, counts, sidebar and draft panel
+   in deep blue-plum — and the out-of-focus backdrop shifts
+   toward teal-plum, while keeper, foes, banner, bursts and
+   gold cards keep every warm degree. Nothing is removed and
+   no label shrinks; the warm subjects finally have a cool
+   ground to stand off. --- */
+#topbar { background: linear-gradient(180deg, #251b40, #17102c); }
+#counts { background: #17102c; }
+.scenery { filter: brightness(.44) saturate(1.12)
+    hue-rotate(26deg) blur(4.5px); }
+.hills { filter: brightness(.4) saturate(1.15)
+    hue-rotate(14deg) blur(3px); }
+.reward-stage { filter: brightness(.58) saturate(1.15)
+    hue-rotate(20deg) blur(3px); }
+.side-box { background: linear-gradient(180deg, #1d1838,
+    #2a1a3d 70%, #3d2130); }
+.reward-panel { background:
+    radial-gradient(circle at 50% 50%, transparent 30px, rgba(247,201,72,.14) 31px, transparent 33px),
+    linear-gradient(180deg, #1a1433 0%, #331a38 52%, #4a2418 100%);
+  background-size: 72px 62px, 100% 100%; }
+.build-panel { background: rgba(16,12,36,.62); }
+
+/* --- The verdict on the banner: the sting total alone never said
+   what holding buys. The plan line now carries the outcome as a
+   gold chip — foes the held hand kills outright (they never act)
+   and the net hit that still lands through block — with the raw
+   survivor-vs-block figures dimmed behind it. Same line, same
+   banner height, nothing covers the cast. --- */
+#sting-banner .verdict { background: rgba(255,210,63,.16);
+  border: 1.5px solid rgba(255,210,63,.65); border-radius: 999px;
+  padding: 1px 10px 2px; color: #fff3b0; }
+#sting-banner .verdict b { color: #ffd23f; font-size: 1.12em; }
+#sting-banner .plan-dim { opacity: .72; font-size: .88em; }
+
+/* --- Draft picks compare by number: every synergy tag now carries
+   its fit score — deck cards already leaning on the pick's
+   archetype families — and the strongest pick wears a gold tag.
+   The tag sets a step tighter so score and crown stay inside the
+   card's column, clear of its neighbours. --- */
+.synergy-tag { font-size: 13.5px; letter-spacing: 0; padding: 3px 8px; }
+.reward-choice.top-fit .synergy-tag { background: #ffd23f;
+  border-color: #b97a2e; color: #5b3a05;
+  box-shadow: 0 0 14px rgba(255,210,63,.55); }
+
+/* --- The next step, named: a reachable room was only an icon and
+   a key number, so the route choice read as geometry. Each
+   reachable node now wears its destination as a red plate beside
+   it — battle, elite with its mutation, event, rest, shop —
+   flipping to the left near the board's right edge so the plate
+   never leaves the frame or covers a neighbouring room. --- */
+.map-node .next-tag { position: absolute; left: 50px; top: 50%;
+  transform: translateY(-50%); z-index: 6; white-space: nowrap;
+  font-size: 14px; font-weight: 900; letter-spacing: .6px;
+  color: #fff6dd; background: linear-gradient(180deg, #c81e2b, #7a0d18);
+  border: 2px solid #ffd23f; border-radius: 999px; padding: 3px 12px;
+  box-shadow: 0 5px 14px rgba(60,5,10,.5); }
+.map-node .next-tag.flip { left: auto; right: 50px; }
+
+/* --- Final detail pass: the DISCARD label set wider than its
+   44px pile and slid under END TURN. It now condenses in place —
+   same 12.5px height, scaled to the pile's width — so DRAW and
+   DISCARD both read whole in frame. --- */
+.pile small { display: block; width: 56px; margin-left: -6px;
+  text-align: center; transform: scaleX(.8); }

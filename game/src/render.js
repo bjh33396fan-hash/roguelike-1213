@@ -293,15 +293,24 @@ function archetypePlate(s) {
     <div class="arch-chain">${chips}</div></div>`;
 }
 // Draft verdict: does this pick feed the archetype the deck already is?
-function synergyTag(card, s) {
+// The fit score counts the deck cards already leaning on this card's
+// archetype families, so picks compare by number, not by adjective.
+function synergyFit(card, s) {
+  const a = archetypeOf(s);
+  return cardFamilies(card).filter((f) => a.fams.includes(f))
+    .reduce((sum, f) => sum + (a.profile[f] || 0), 0);
+}
+function synergyTag(card, s, top = false) {
   const a = archetypeOf(s);
   const fams = cardFamilies(card);
-  if (fams.some((f) => a.fams.includes(f))) return `◆ FEEDS ${a.name}`;
+  const fit = synergyFit(card, s);
+  const crown = top && fit > 0 ? '★ TOP FIT · ' : '';
+  if (fams.some((f) => a.fams.includes(f))) return `${crown}◆ FEEDS ${a.name} · fit ${fit}`;
   const profile = a.profile;
   const best = fams.filter((f) => f !== 'ATTACK' && f !== 'BLOCK')
     .sort((x, y) => (profile[y] || 0) - (profile[x] || 0))[0];
-  if (best) return `◇ OPENS ${best}`;
-  return '◇ FLEX PICK';
+  if (best) return `${crown}◇ OPENS ${best} · fit ${fit}`;
+  return `${crown}◇ FLEX PICK · fit ${fit}`;
 }
 
 // Card art: a painted scene, not an icon strip. Each card opens a
@@ -527,9 +536,14 @@ export function battleHTML(s) {
   }).join('');
   const hand = b.hand.map((entry, i) =>
     cardHTML(entry, { action: 'play', arg: i, sting, key: i + 1, unplayable: CARDS[entry.id].cost > b.energy })).join('');
-  const incoming = b.foes.filter((f) => f.hp > 0)
+  // The verdict, priced before commitment: the sting resolves first,
+  // so a foe it kills never acts — kills and the net hit that still
+  // lands through block are read off the same preview simulation.
+  const kills = b.foes.filter((f, i) => f.hp > 0 && (preview.perFoe[i] || 0) >= f.hp).length;
+  const survivorHit = b.foes.filter((f, i) => f.hp > 0 && (preview.perFoe[i] || 0) < f.hp)
     .reduce((sum, f) => sum + (intentText(f).kind.startsWith('atk')
       ? Math.round(intentText(f).value * (mutationOf(f)?.name === 'SWIFT' ? 1.5 : 1)) : 0), 0);
+  const netHit = Math.max(0, survivorHit - b.block);
   // Three numbers price the turn — sting total, chain bonus,
   // incoming vs block; the breakdown lives in the guide. Boss
   // battles get their own stage: dusk comb arch and final plate.
@@ -558,7 +572,7 @@ export function battleHTML(s) {
   return `<div class="scene ${isBoss ? 'boss-scene' : ''}">${backdrop}${bossStage}
     <div id="sting-banner"><div class="hook">HOLD YOUR HAND — LEFTOVER CARDS STING</div>
       <div class="big">STING ×${held} <small>→</small> <span class="total">${preview.total}</span></div>
-      <div class="plan">sting <b>${sting}</b>${preview.chain ? ` · chain <b>+${preview.chain}</b>` : ''} · incoming <b>${incoming}</b> vs block <b>${b.block}</b>${curseHeld ? ` · <b class="curse-warn">☠ bites ×${curseHeld}</b>` : ''}</div></div>
+      <div class="plan">sting <b>${sting}</b>${preview.chain ? ` · chain <b>+${preview.chain}</b>` : ''} · <span class="verdict">☠ kills <b>${kills}</b> · net hit <b>${netHit}</b></span> <span class="plan-dim">(${survivorHit} vs block ${b.block})</span>${curseHeld ? ` · <b class="curse-warn">☠ bites ×${curseHeld}</b>` : ''}</div></div>
     <div class="hero-slot">${keeperSVG(s.keeper, held >= 4 ? 'sting' : 'idle')}
       <div class="nameplate">${esc(s.keeper.name)} ♥ ${s.hp}/${s.maxHp}</div>
       ${keeperPlate(s.keeper, true)}${keeperStatuses(b)}</div>
@@ -846,7 +860,7 @@ export function mapHTML(s) {
       ? MUTATIONS[node.mutation] : null;
     return `<div class="map-node ${node.type} ${node.done ? 'done' : ''} ${can ? 'reachable' : ''} ${here ? 'here' : ''}"
       style="left:${x}px;top:${y}px" title="Floor ${node.floor}: ${NODE_LABEL[node.type]}${mut ? ` · ${mut.name} — ${mut.text}` : ''}"
-      ${can ? `data-action="node" data-arg="${node.i}"` : ''}>${ICONS[node.type]}${can ? `<span class="node-key" title="Press ${reach.indexOf(node.i) + 1}">${reach.indexOf(node.i) + 1}</span>` : ''}${mut ? `<span class="mut-badge" style="--mhue:${mut.hue}">${mut.icon}</span>` : ''}${here ? '<span class="you-tag">⬢ YOU</span>' : ''}</div>`;
+      ${can ? `data-action="node" data-arg="${node.i}"` : ''}>${ICONS[node.type]}${can ? `<span class="node-key" title="Press ${reach.indexOf(node.i) + 1}">${reach.indexOf(node.i) + 1}</span><span class="next-tag${x > 600 ? ' flip' : ''}">▶ ${NODE_LABEL[node.type].toUpperCase()}${mut ? ` · ${mut.name}` : ''}</span>` : ''}${mut ? `<span class="mut-badge" style="--mhue:${mut.hue}">${mut.icon}</span>` : ''}${here ? '<span class="you-tag">⬢ YOU</span>' : ''}</div>`;
   })).join('');
   // Three act bands tint the climb — meadow, orchard heights, last hive —
   // each capped by its boss gate, so the map reads as a journey with a
@@ -950,9 +964,11 @@ export function mapHTML(s) {
 
 export function rewardHTML(s) {
   const r = s.reward;
+  const fits = r.choices.map((id) => synergyFit(CARDS[id], s));
+  const topFit = Math.max(0, ...fits);
   const cards = r.choices.map((id, i) =>
-    `<div class="reward-choice">${cardHTML(id, { action: 'reward-card', arg: id, sting: stingOf(s), key: i + 1 })}
-      <div class="synergy-tag">${synergyTag(CARDS[id], s)}</div></div>`).join('');
+    `<div class="reward-choice${fits[i] === topFit && topFit > 0 ? ' top-fit' : ''}">${cardHTML(id, { action: 'reward-card', arg: id, sting: stingOf(s), key: i + 1 })}
+      <div class="synergy-tag">${synergyTag(CARDS[id], s, fits[i] === topFit)}</div></div>`).join('');
   const relic = r.treasure !== undefined && r.treasure !== null
     ? `<div class="relic-banner">${RELICS[r.treasure].icon} ${esc(RELICS[r.treasure].name)} — ${esc(RELIC_TEXT[RELICS[r.treasure].fx](RELICS[r.treasure].value))}</div>`
     : r.relic !== null && r.relic !== undefined

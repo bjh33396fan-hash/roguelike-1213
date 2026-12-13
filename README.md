@@ -9,7 +9,9 @@ stings a foe before it is discarded — playing everything is often wrong.
 Holding five cards is a free attack; holding six with a sharpened sting
 is a finisher. Later held cards sting harder (**swarm chain**: links
 4–5 +1, 6–7 +2, 8+ +3), so a fuller hand beats the sum of its cards.
-The banner prices the hold before you commit, and the rule is drawn:
+The banner prices the hold before you commit — sting total, foes it
+kills outright, and the net hit that still lands through block — and
+the rule is drawn:
 every held card launches a gold flight path, a bee diving along it
 behind the cast to the burst star on the foe it will sting. Every turn
 is one decision: spend the hand, or hold it and let the bees work.
@@ -80,15 +82,35 @@ clear between its one-row intent plate and hp bar, forecast damage giant
 inside the red burst at each foe's shoulder, sting total giant on its
 banner, gold flight paths fanning behind the cast. The map reads
 route-first (walked and reachable edges bold, cold edges dotted;
-rooms sized to their rows so no two ever overlap) with
+rooms sized to their rows so no two ever overlap, and every
+reachable room wears its destination named on a red plate beside
+it, mutation included) with
 prices, events and roster in a deep plum-amber sidebar, one fact
 per line at judge size, nothing repeated from the frame around it;
 the draft
 stands in the same dusk, the keeper who cleared the gate large in a
 gold comb arch over the build ledger, a story line naming what fell;
 every draft card's giant number stands whole in its art window,
-sting tag and type plate stacked clear of the digits. No functional
+sting tag and type plate stacked clear of the digits, and each pick
+wears its synergy fit score — deck cards already feeding its
+families — with the strongest pick crowned in gold. No functional
 label sets under 12px, so the small print survives judge size.
+Card faces are deep amber parchment, not cream, so the cast
+outshines the furniture, the backdrop texture rests quiet
+behind them under a pooled vignette, and secondary chrome —
+top bar, counts, nameplates, sidebar, ledger — sits a step
+desaturated so cast, banner, bursts and cards hold the only
+full-strength colour, and the same chrome drops a step of
+contrast so its chips and plates stop competing edge-for-edge
+with the cast, and the backdrop sits out of focus — comb, hills,
+hive frames and foreground leaves blurred like a photographed
+stage — so the only sharp edges in frame belong to the cast,
+banner, bursts and cards, and the frame furniture goes indigo
+night with the backdrop shifted teal-plum, so the warm cast,
+banner and gold cards stand off a cool ground instead of
+glowing against more amber. The route board sits in deep plum night
+so its nodes and paths stand out of the dark instead of
+floating in a mid-tone wash.
 Every character is hand-built SVG — veils, stitching, jointed legs,
 veined wings, compound eyes — and no text or effect ever covers one:
 arcs and bursts render behind the cast, damage and status sit under
